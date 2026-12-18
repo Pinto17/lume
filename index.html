@@ -1,0 +1,2091 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lume — curso de inglês gratuito por níveis CEFR, biblioteca própria, provas comentadas e tutora local." />
+  <title>Lume · Inglês com método</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M16 5c3 5 7 8 7 14a7 7 0 0 1-14 0c0-6 4-9 7-14Z' fill='%23e8b04b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* Lume · design system */
+:root {
+  --ink: #0b0e13;
+  --ink-2: #10151d;
+  --panel: #151b25;
+  --panel-2: #1b222e;
+  --line: #28313e;
+  --text: #f3efe6;
+  --muted: #9aa5b2;
+  --gold: #e8b04b;
+  --gold-soft: #f3d9a4;
+  --cream: #f4efe4;
+  --cream-text: #1b1d21;
+  --green: #8fd3a8;
+  --red: #ff9da7;
+  --radius: 16px;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 85% -5%, #2a2113 0%, transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, #141d2a 0%, transparent 55%),
+    var(--ink);
+  color: var(--text);
+  font-family: var(--body);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+::selection { background: var(--gold); color: #1b1408; }
+a { color: inherit; }
+.shell { width: min(1160px, 90vw); margin: auto; position: relative; z-index: 2; }
+
+/* Header */
+.topbar {
+  height: 76px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; position: sticky; top: 0; z-index: 30;
+  background: #0b0e13e6; backdrop-filter: blur(16px);
+  border-bottom: 1px solid #1b222c;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px var(--display); letter-spacing: -.5px; }
+.brand-mark {
+  width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px;
+  background: linear-gradient(140deg, var(--gold-soft), var(--gold));
+  color: #1b1408; box-shadow: 0 0 22px #e8b04b55;
+}
+.brand-mark svg { width: 18px; height: 18px; }
+.main-nav { display: flex; gap: 26px; }
+.main-nav a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+.main-nav a:hover { color: var(--text); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.ghost-mini, .primary-mini {
+  border-radius: 10px; padding: 9px 13px; font: 600 12px var(--body); cursor: pointer; transition: .2s;
+}
+.ghost-mini { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.ghost-mini:hover { border-color: var(--gold); }
+.primary-mini { background: var(--gold); border: 0; color: #1b1408; }
+.primary-mini:hover { transform: translateY(-1px); box-shadow: 0 6px 18px #e8b04b44; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: center; padding: 54px 0 46px; }
+.eyebrow { font: 700 10px var(--body); letter-spacing: 2.2px; color: var(--gold); margin: 0 0 14px; text-transform: uppercase; }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); margin-right: 8px; }
+.hero h1 { font: 600 clamp(40px, 5.2vw, 66px)/1.02 var(--display); letter-spacing: -2.5px; margin: 0; }
+.hero h1 span { color: var(--gold); font-style: italic; font-weight: 500; }
+.hero-text { color: var(--muted); font-size: 15px; max-width: 500px; margin: 22px 0 26px; line-height: 1.65; }
+.hero-text em { color: var(--text); font-style: normal; }
+.hero-actions { display: flex; gap: 11px; flex-wrap: wrap; }
+.primary-button, .ghost-button {
+  border: 0; border-radius: 11px; padding: 14px 19px; font: 600 13px var(--body);
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; transition: .2s;
+}
+.primary-button { background: var(--gold); color: #1b1408; box-shadow: 0 0 26px #e8b04b3d; }
+.primary-button:hover { transform: translateY(-2px); box-shadow: 0 0 37px #e8b04b66; }
+.ghost-button { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.ghost-button:hover { border-color: #4a5768; }
+.hero-facts { display: flex; gap: 26px; list-style: none; padding: 0; margin: 30px 0 0; flex-wrap: wrap; }
+.hero-facts li { display: flex; flex-direction: column; gap: 2px; }
+.hero-facts strong { font: 600 17px var(--display); color: var(--text); }
+.hero-facts span { font-size: 10px; color: var(--muted); letter-spacing: .4px; }
+
+.hero-art { position: relative; height: 430px; display: grid; place-items: center; }
+.halo {
+  position: absolute; width: 370px; height: 370px; border-radius: 50%;
+  border: 1px solid #e8b04b2b;
+  box-shadow: 0 0 110px #e8b04b1c, inset 0 0 60px #e8b04b0f;
+}
+.halo::after { content: ""; position: absolute; inset: 32px; border-radius: 50%; border: 1px dashed #e8b04b33; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mascot { width: min(330px, 80%); position: relative; z-index: 1; filter: drop-shadow(0 24px 28px #000a); animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.mascot-card {
+  position: absolute; bottom: 26px; left: 4%; z-index: 2;
+  background: #141a23e8; border: 1px solid var(--line); border-radius: 13px; padding: 11px 15px;
+  display: flex; flex-direction: column; box-shadow: 0 14px 40px #0008;
+}
+.mascot-label { font-size: 8px; letter-spacing: 1.6px; color: var(--gold); font-weight: 700; }
+.mascot-card strong { font: 600 19px var(--display); }
+.mascot-card small { color: var(--muted); font-size: 10px; }
+.float-badge {
+  position: absolute; top: 44px; right: 2%; z-index: 2;
+  background: #141a23e8; border: 1px solid var(--line); border-radius: 20px;
+  padding: 9px 13px; font-size: 11px; color: var(--gold-soft); box-shadow: 0 12px 30px #0008;
+}
+
+/* Sections */
+.section-head { margin: 30px 0 18px; max-width: 640px; }
+.section-head h2 { font: 600 31px var(--display); letter-spacing: -1px; margin: 0 0 7px; }
+.section-head p:not(.eyebrow) { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.55; }
+.section-head.row { display: flex; justify-content: space-between; align-items: flex-end; max-width: none; gap: 18px; }
+.pill { border: 1px solid var(--line); color: var(--muted); border-radius: 20px; padding: 6px 11px; font-size: 10px; white-space: nowrap; }
+
+/* Method */
+.method { padding: 18px 0 8px; }
+.method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.method-card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+  background: linear-gradient(160deg, #151b25, #10151d); transition: .2s;
+}
+.method-card:hover { border-color: #4a5768; transform: translateY(-3px); }
+.step { font: 600 11px var(--display); color: var(--gold); }
+.method-card h3 { font: 600 16px var(--display); margin: 11px 0 6px; }
+.method-card p { color: var(--muted); font-size: 11.5px; margin: 0; line-height: 1.55; }
+
+/* Placement */
+.placement { padding: 32px 0 12px; }
+.placement-panel {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 34px;
+  border: 1px solid #3a3020; border-radius: 20px; padding: 28px;
+  background: linear-gradient(120deg, #1b1710, #12161f 60%);
+}
+.placement-panel h2 { font: 600 27px var(--display); margin: 0 0 8px; letter-spacing: -.5px; }
+.placement-panel p:not(.eyebrow) { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0; }
+.level-scale { display: flex; gap: 5px; margin-top: 20px; flex-wrap: wrap; }
+.level-scale span {
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 10px;
+  color: #6f7a89; transition: .25s;
+}
+.level-scale span.on { background: var(--gold); color: #1b1408; border-color: var(--gold); font-weight: 700; }
+.placement-body { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.empty-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+.placement-q { font: 600 17px var(--display); line-height: 1.3; margin: 4px 0 10px; }
+.placement-options { display: grid; gap: 8px; }
+.placement-options button {
+  text-align: left; border: 1px solid var(--line); background: #151b25; color: var(--text);
+  border-radius: 10px; padding: 11px 13px; font: 500 12.5px var(--body); cursor: pointer; transition: .15s;
+}
+.placement-options button:hover { border-color: var(--gold); transform: translateX(3px); }
+.placement-progress { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+.level-result { border: 1px solid var(--gold); background: #241d10; border-radius: 14px; padding: 18px; }
+.level-result strong { font: 600 32px var(--display); color: var(--gold); }
+.level-result p { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+
+/* Course */
+.course { padding: 30px 0 8px; }
+.level-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 15px; }
+.level-tab {
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  border-radius: 20px; padding: 8px 13px; font: 600 11px var(--body); cursor: pointer; transition: .2s;
+}
+.level-tab:hover { color: var(--text); border-color: #4a5768; }
+.level-tab.selected { background: var(--gold); border-color: var(--gold); color: #1b1408; }
+.course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.lesson-card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 19px;
+  background: linear-gradient(160deg, #161c26, #11161e); cursor: pointer; text-align: left;
+  color: var(--text); transition: .2s; position: relative; overflow: hidden;
+}
+.lesson-card::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 150px; height: 150px; border-radius: 50%; background: #e8b04b0c; }
+.lesson-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 14px 34px #0007; }
+.lesson-card.done { border-color: #3f7a57; }
+.lesson-meta { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: 1.2px; color: var(--muted); }
+.level-badge { border: 1px solid #e8b04b66; color: var(--gold); border-radius: 6px; padding: 2px 6px; font-weight: 700; }
+.lesson-card h3 { font: 600 17px var(--display); margin: 12px 0 7px; line-height: 1.2; }
+.lesson-card p { font-size: 11.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+.lesson-card .card-cta { font-size: 10px; color: var(--gold); font-weight: 700; }
+
+/* Library */
+.library { padding: 30px 0 8px; }
+.library-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.book-card {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 0;
+  background: var(--panel); cursor: pointer; color: var(--text); text-align: left; overflow: hidden;
+  display: flex; flex-direction: column; min-height: 210px; transition: .2s;
+}
+.book-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px #0008; border-color: #4a5768; }
+.book-cover { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.book-cover::after { content: "LUME"; position: absolute; bottom: 14px; right: 16px; font: 700 9px var(--body); letter-spacing: 2px; opacity: .5; }
+.book-cover .book-level { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; opacity: .8; }
+.book-cover h3 { font: 600 21px var(--display); line-height: 1.15; margin: 28px 0 6px; color: #14161a; }
+.book-cover p { font-size: 11px; margin: 0; color: #2a2d33; opacity: .85; }
+.book-foot { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); font-size: 10px; color: var(--muted); }
+.book-foot b { color: var(--gold); }
+
+/* Exams */
+.exams { padding: 30px 0 8px; }
+.exam-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.exam-filter {
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  border-radius: 20px; padding: 7px 12px; font: 600 10.5px var(--body); cursor: pointer; transition: .2s;
+}
+.exam-filter.selected { border-color: var(--gold); color: var(--text); background: #251e11; }
+.question-list { display: grid; gap: 12px; }
+.question-card { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 18px; }
+.q-head { display: flex; justify-content: space-between; gap: 10px; font-size: 9.5px; letter-spacing: .8px; color: var(--muted); }
+.q-head b { color: var(--gold); }
+.q-text { font-size: 13.5px; line-height: 1.55; margin: 11px 0 13px; }
+.q-context { border-left: 2px solid #e8b04b66; background: #1a1f28; padding: 10px 13px; border-radius: 0 8px 8px 0; font-size: 11.5px; line-height: 1.55; color: #b7c0cc; margin-bottom: 11px; }
+.q-options { display: grid; gap: 7px; }
+.q-options button {
+  text-align: left; border: 1px solid var(--line); background: #1b222d; color: var(--text);
+  border-radius: 9px; padding: 10px 12px; font: 500 12px var(--body); cursor: pointer; transition: .15s;
+}
+.q-options button:hover:not(:disabled) { border-color: var(--gold); }
+.q-options button:disabled { cursor: default; }
+.q-options button.correct { background: #16291f; border-color: #39bc72; color: #9df0bd; }
+.q-options button.wrong { background: #2d151c; border-color: #e05262; color: #ffb0b8; }
+.q-feedback { display: none; margin-top: 11px; font-size: 12px; line-height: 1.55; }
+.q-feedback.show { display: block; }
+.q-feedback.success { color: var(--green); }
+.q-feedback.error { color: var(--red); }
+.q-source { margin-top: 10px; font-size: 10px; color: #6f7a89; display: flex; gap: 12px; flex-wrap: wrap; }
+.q-source a { color: var(--gold); text-decoration: none; }
+.load-more {
+  display: block; margin: 16px auto 0; border: 1px solid var(--line); background: transparent;
+  color: var(--muted); border-radius: 20px; padding: 9px 16px; font: 600 11px var(--body); cursor: pointer;
+}
+.load-more:hover { color: var(--text); border-color: var(--gold); }
+
+/* Tutor */
+.tutor { display: grid; grid-template-columns: 1fr 1.05fr; gap: 30px; align-items: center; padding: 36px 0 20px; }
+.tutor-copy h2 { font: 600 30px var(--display); letter-spacing: -.8px; margin: 0 0 9px; }
+.tutor-copy p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.tutor-list { padding-left: 17px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.tutor-panel {
+  background: #121822; border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+  box-shadow: 0 20px 60px #0006;
+}
+.tutor-head { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+.tutor-head .icon-btn { margin-left: auto; }
+.icon-btn { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+.chat-messages { height: 210px; overflow: auto; display: grid; gap: 8px; padding: 12px 2px; align-content: start; }
+.chat-msg { font-size: 11.5px; line-height: 1.5; padding: 9px 11px; border-radius: 10px; max-width: 92%; }
+.chat-msg.lumi { background: #1b2432; color: var(--text); }
+.chat-msg.user { background: var(--gold); color: #1b1408; justify-self: end; }
+.chat-form { display: flex; gap: 6px; }
+.chat-form input {
+  flex: 1; min-width: 0; background: #0d1219; border: 1px solid var(--line); border-radius: 9px;
+  color: var(--text); padding: 10px 11px; font: 12px var(--body); outline: none;
+}
+.chat-form input:focus { border-color: var(--gold); }
+.chat-form button { border: 0; background: var(--gold); color: #1b1408; border-radius: 9px; width: 38px; font-size: 16px; cursor: pointer; }
+.chat-quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chat-quick button { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 20px; padding: 5px 9px; font-size: 9.5px; cursor: pointer; }
+.chat-quick button:hover { color: var(--text); border-color: var(--gold); }
+
+/* Footer */
+.footer { border-top: 1px solid #1b222c; margin-top: 40px; padding: 30px 0; }
+.footer-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: start; }
+.footer strong { font: 600 19px var(--display); }
+.footer p { color: var(--muted); font-size: 11.5px; margin: 6px 0 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.footer-links a { color: var(--muted); font-size: 11px; text-decoration: none; }
+.footer-links a:hover { color: var(--gold); }
+.footer-note { grid-column: 1 / -1; border-top: 1px solid #1b222c; padding-top: 14px; font-size: 10px; color: #6f7a89; margin: 0; }
+
+/* Modals */
+.modal {
+  position: fixed; inset: 0; background: #05070bcc; backdrop-filter: blur(8px);
+  display: grid; place-items: center; z-index: 50; opacity: 0; pointer-events: none; transition: .2s; padding: 20px;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-window {
+  width: min(720px, 94vw); max-height: 88vh; overflow: auto; position: relative;
+  background: #141a23; border: 1px solid #3b4554; border-radius: 20px;
+  padding: 28px; box-shadow: 0 30px 120px #000c;
+  animation: rise .25s ease both;
+}
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } }
+.close-btn { position: absolute; top: 12px; right: 14px; border: 0; background: none; color: var(--muted); font-size: 25px; cursor: pointer; }
+.close-btn:hover { color: var(--text); }
+.modal-window h2 { font: 600 28px var(--display); letter-spacing: -.7px; margin: 0 0 12px; }
+.modal-window h3 { font: 600 16px var(--display); }
+.modal-sub { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.lesson-window { width: min(760px, 94vw); }
+.lesson-step { display: flex; align-items: center; gap: 7px; font-size: 9.5px; letter-spacing: 1px; color: var(--muted); margin-bottom: 16px; }
+.lesson-step span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); font-size: 9px; }
+.lesson-step span.on { background: var(--gold); color: #1b1408; border-color: var(--gold); }
+.explain { font-size: 13px; line-height: 1.7; color: #cdd3db; }
+.explain p { margin: 0 0 10px; }
+.example-box { border-left: 2px solid var(--gold); background: #1a202a; padding: 10px 14px; border-radius: 0 9px 9px 0; margin: 10px 0; }
+.example-box b { display: block; font-size: 12.5px; color: var(--text); }
+.example-box span { color: var(--muted); font-size: 11px; }
+.exercise-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; margin: 12px 0; }
+.exercise-card .ex-label { font-size: 9px; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+.exercise-card .ex-text { font-size: 13px; margin: 8px 0 11px; line-height: 1.5; }
+.modal-actions { display: flex; gap: 9px; margin-top: 18px; flex-wrap: wrap; }
+.book-reader { font-size: 14px; line-height: 1.8; color: #d3d8df; }
+.book-reader h3 { font: 600 21px var(--display); color: var(--text); margin: 22px 0 8px; }
+.book-reader p { margin: 0 0 11px; }
+.reader-nav { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+.reader-nav button { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 10px; font-size: 10px; cursor: pointer; }
+.reader-nav button.on { border-color: var(--gold); color: var(--gold); }
+.dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.dash-stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+.dash-stat strong { display: block; font: 600 26px var(--display); color: var(--gold); }
+.dash-stat small { color: var(--muted); font-size: 9.5px; letter-spacing: .5px; text-transform: uppercase; }
+.skill-row { display: grid; grid-template-columns: 110px 1fr 33px; gap: 9px; align-items: center; font-size: 11px; color: var(--muted); margin: 9px 0; }
+.skill-row i { height: 5px; background: #29313c; border-radius: 5px; overflow: hidden; }
+.skill-row em { display: block; height: 100%; background: linear-gradient(90deg, #b8791e, var(--gold)); border-radius: 5px; }
+.reset-btn { border: 1px solid #5a3038; color: #ff9da7; background: transparent; border-radius: 8px; padding: 7px 11px; font-size: 10px; cursor: pointer; margin-top: 12px; }
+
+/* Toast */
+.toast {
+  position: fixed; right: 22px; bottom: 22px; z-index: 80;
+  background: var(--gold); color: #1b1408; padding: 12px 16px; border-radius: 10px;
+  font: 600 12px var(--body); transform: translateY(130%); transition: .3s; max-width: 320px;
+}
+.toast.show { transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .main-nav { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 38px; }
+  .hero-art { height: 360px; }
+  .method-grid, .course-grid, .library-grid { grid-template-columns: repeat(2, 1fr); }
+  .placement-panel, .tutor { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-links { justify-content: flex-start; }
+}
+/* Conta */
+.account-mini {
+  display: flex; align-items: center; gap: 7px; background: transparent;
+  border: 1px solid var(--line); color: var(--text); border-radius: 10px;
+  padding: 7px 11px; font: 600 12px var(--body); cursor: pointer; transition: .2s;
+}
+.account-mini:hover { border-color: var(--gold); }
+.account-avatar {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--gold);
+  color: #1b1408; display: grid; place-items: center; font-size: 10px; font-weight: 700;
+}
+.account-window { width: min(480px, 94vw); }
+.account-form { display: grid; gap: 11px; margin-top: 15px; }
+.account-form label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.account-form input {
+  background: #0d1219; border: 1px solid var(--line); border-radius: 9px;
+  padding: 11px 12px; color: var(--text); font: 13px var(--body); outline: none; width: 100%;
+}
+.account-form input:focus { border-color: var(--gold); }
+.human-check { border: 1px dashed #46525f; border-radius: 12px; padding: 14px; background: #101620; }
+.human-check > strong { display: block; font-size: 11px; color: var(--gold-soft); margin-bottom: 9px; }
+.human-check .check-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.human-check .check-row button {
+  border: 1px solid var(--line); background: #18202b; color: var(--text);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 12px;
+}
+.human-check .check-row button:hover { border-color: var(--gold); }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.account-note { font-size: 10px; color: #6f7a89; line-height: 1.5; }
+
+/* Praticar */
+.practice { padding: 30px 0 8px; }
+.practice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.practice-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, #161c26, #11161e);
+  padding: 19px; text-align: left; color: var(--text); cursor: pointer; transition: .2s;
+}
+.practice-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 14px 34px #0007; }
+.p-icon { font-size: 24px; color: var(--gold); line-height: 1; }
+.practice-card h3 { font: 600 16px var(--display); margin: 0 0 5px; }
+.practice-card p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.5; }
+.practice-card b { color: var(--gold); align-self: flex-end; }
+
+/* Flashcards */
+.flash-card {
+  min-height: 200px; border-radius: 18px; display: grid; place-items: center; text-align: center;
+  padding: 28px; cursor: pointer; border: 1px solid #3b3220;
+  background: radial-gradient(circle at 30% 20%, #2a2213, #141a23 70%);
+  transition: transform .25s, background .25s;
+}
+.flash-card:hover { transform: scale(1.01); }
+.flash-card.reveal { background: radial-gradient(circle at 30% 20%, #24303a, #121820 70%); border-color: #3b4a58; }
+.flash-word { font: 600 36px var(--display); letter-spacing: -1px; }
+.flash-hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.flash-progress { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin: 12px 0; }
+.flash-actions, .practice-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+
+/* Ditado */
+.dictation-box { display: grid; gap: 12px; }
+.dictation-listen {
+  border: 1px solid var(--line); background: #121a24; border-radius: 14px;
+  display: grid; place-items: center; padding: 26px; cursor: pointer; transition: .2s;
+}
+.dictation-listen:hover { border-color: var(--gold); }
+.dictation-listen span { font-size: 35px; }
+.dictation-listen small { color: var(--muted); font-size: 10px; margin-top: 8px; }
+.dictation-input {
+  width: 100%; background: #0d1219; border: 1px solid var(--line); border-radius: 10px;
+  color: var(--text); padding: 13px; font: 13px var(--body); outline: none;
+}
+.dictation-input:focus { border-color: var(--gold); }
+
+/* Forca */
+.hangman-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; }
+.hangman-lives { color: var(--red); letter-spacing: 3px; font-size: 15px; }
+.hangman-word { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0; font: 600 30px var(--display); letter-spacing: 5px; }
+.hangman-word span { border-bottom: 2px solid #4a5768; min-width: 22px; text-align: center; }
+.hangman-word span.guessed { border-color: var(--gold); color: var(--gold); }
+.hangman-hint { text-align: center; color: var(--muted); font-size: 12px; }
+.hangman-letters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; justify-content: center; }
+.hangman-letters button {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
+  background: #18202b; color: var(--text); font: 600 12px var(--body); cursor: pointer;
+}
+.hangman-letters button:hover:not(:disabled) { border-color: var(--gold); }
+.hangman-letters button:disabled { opacity: .28; cursor: default; }
+.hangman-letters button.hit { background: #1d3a2a; border-color: #39bc72; color: #9df0bd; opacity: 1; }
+.hangman-letters button.miss { background: #33191f; border-color: #7a3641; color: #ffb0b8; opacity: 1; }
+
+/* Quiz relâmpago */
+.speed-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+.speed-score { color: var(--gold); font-weight: 700; font-size: 13px; }
+.speed-bar { height: 5px; background: #29313c; border-radius: 5px; margin: 12px 0 18px; overflow: hidden; }
+.speed-bar em { display: block; height: 100%; background: linear-gradient(90deg, #b8791e, var(--gold)); transition: width 1s linear; }
+.speed-q { font: 600 20px var(--display); margin-bottom: 14px; line-height: 1.3; }
+.speed-options { display: grid; gap: 8px; }
+.speed-options button {
+  text-align: left; border: 1px solid var(--line); background: #1b222d; color: var(--text);
+  border-radius: 10px; padding: 12px 14px; font: 500 13px var(--body); cursor: pointer; transition: .15s;
+}
+.speed-options button:hover { border-color: var(--gold); transform: translateX(3px); }
+
+/* Conquistas */
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.badge {
+  border: 1px solid var(--line); border-radius: 11px; padding: 11px; text-align: center;
+  opacity: .38; filter: grayscale(1); transition: .2s;
+}
+.badge.on { opacity: 1; filter: none; border-color: #e8b04b66; background: #1d190f; }
+.badge span { display: block; font-size: 20px; margin-bottom: 5px; }
+.badge b { display: block; font-size: 9.5px; }
+.badge small { color: var(--muted); font-size: 8.5px; }
+
+@media (max-width: 1000px) {
+  .practice-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 0 4vw; }
+  .ghost-mini { display: none; }
+  .account-mini #accountLabel { display: none; }
+  .practice-grid { grid-template-columns: 1fr; }
+  .badge-grid { grid-template-columns: repeat(2, 1fr); }
+  .method-grid, .course-grid, .library-grid { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -1.5px; }
+  .hero-art { height: 300px; }
+  .mascot { width: 240px; }
+  .hero-facts { gap: 18px; }
+  .section-head.row { flex-direction: column; align-items: flex-start; }
+  .modal-window { padding: 20px; }
+  .dash-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Login social */
+.social-row { display: grid; gap: 8px; margin-top: 15px; }
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid var(--line); background: #18202b; color: var(--text);
+  border-radius: 10px; padding: 11px; font: 600 12.5px var(--body); cursor: pointer; transition: .2s;
+}
+.social-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+.social-icon {
+  width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 11px var(--body);
+}
+.social-icon.google { background: #fff; color: #1a73e8; }
+.social-icon.github { background: #24292f; color: #fff; }
+.divider { display: flex; align-items: center; gap: 10px; color: #6f7a89; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; margin: 15px 0 3px; }
+.divider::before, .divider::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+.oauth-steps { padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.oauth-steps li { margin: 6px 0; }
+.oauth-steps b { color: var(--text); }
+.oauth-code {
+  background: #0d1219; border: 1px solid var(--line); border-radius: 9px;
+  padding: 12px 14px; font: 11.5px ui-monospace, "Cascadia Code", monospace; color: var(--gold-soft);
+  overflow-x: auto; margin-top: 12px;
+}
+.device-code {
+  font: 700 34px ui-monospace, "Cascadia Code", monospace; letter-spacing: 6px;
+  color: var(--gold); text-align: center; padding: 18px; margin: 14px 0;
+  border: 1px dashed #e8b04b66; border-radius: 12px; background: #1b1710;
+}
+code { font-family: ui-monospace, "Cascadia Code", monospace; color: var(--gold-soft); font-size: 11px; }
+
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Lume início">
+      <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c3 5 8 8 8 15a8 8 0 0 1-16 0C8 10 13 7 16 2Z" fill="currentColor"/><path d="M16 13c1.5 2.5 4 4 4 7.5a4 4 0 0 1-8 0c0-3.5 2.5-5 4-7.5Z" fill="#0c0f14"/></svg>
+      </span>
+      <span>Lume</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#metodo">Método</a>
+      <a href="#curso">Curso</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#provas">Provas</a>
+      <a href="#tutora">Tutora</a>
+    </nav>
+    <div class="top-actions">
+      <button class="ghost-mini" onclick="openDashboard()">Meu progresso</button>
+      <button class="account-mini" id="accountButton" onclick="openAccount()"><span class="account-avatar" id="accountAvatar">✦</span><span id="accountLabel">Entrar</span></button>
+      <button class="primary-mini" onclick="startPlacement()">Descobrir meu nível</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> INGLÊS PARA TODAS AS IDADES · GRATUITO</p>
+        <h1>Um método claro.<br /><span>Uma jornada sua.</span></h1>
+        <p class="hero-text">Do primeiro <em>hello</em> ao inglês de provas como ENEM, ITA, Naval, CACD e concursos. Níveis A1 a C2, capítulos explicados, biblioteca própria e uma tutora que corrige sem entregar a resposta.</p>
+        <div class="hero-actions">
+          <button class="primary-button" onclick="startPlacement()">Fazer o teste de nível <span>→</span></button>
+          <a class="ghost-button" href="#curso">Explorar o curso</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>A1–C2</strong><span>trilha CEFR</span></li>
+          <li><strong>Grátis</strong><span>sem mensalidade</span></li>
+          <li><strong>Offline</strong><span>progresso no navegador</span></li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="halo"></div>
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20440%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22plumage%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23f7eedb%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23dcc9a4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a98c60%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22gold%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffe0a3%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e8b04b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239c6b1f%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22night%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%231d2532%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230c1016%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22iris%22%20cx%3D%22.4%22%20cy%3D%22.35%22%20r%3D%22.8%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ffe9ad%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23e8b04b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b4413%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22glow%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22208%22%20r%3D%22168%22%20fill%3D%22url(%23night)%22%20opacity%3D%22.55%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22208%22%20r%3D%22148%22%20fill%3D%22none%22%20stroke%3D%22%23e8b04b%22%20stroke-opacity%3D%22.22%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M318%2074a50%2050%200%201%200%2034%2074%2042%2042%200%200%201-34-74Z%22%20fill%3D%22%23ffe0a3%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23ffe0a3%22%20opacity%3D%22.75%22%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2288%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2258%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22160%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22150%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%0A%0A%20%20%3Cellipse%20cx%3D%22200%22%20cy%3D%22402%22%20rx%3D%22108%22%20ry%3D%2214%22%20fill%3D%22%23000%22%20opacity%3D%22.45%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M104%20392c30-12%2062-14%2096-14s67%202%2096%2014%22%20fill%3D%22none%22%20stroke%3D%22%236b4c2a%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M150%20386c-8-16-10-30-8-44M244%20384c8-15%2010-28%209-42%22%20fill%3D%22none%22%20stroke%3D%22%23b08a52%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%3Cpath%20d%3D%22M200%2096c-58%200-104%2044-104%20112%200%2076%2042%20138%20104%20138s104-62%20104-138c0-68-46-112-104-112Z%22%20fill%3D%22url(%23plumage)%22%20stroke%3D%22%23efe4cc%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M118%20128c-18-25-20-44-12-57%2016%208%2030%2024%2038%2047M282%20128c18-25%2020-44%2012-57-16%208-30%2024-38%2047%22%20fill%3D%22url(%23plumage)%22%20stroke%3D%22%23efe4cc%22%20stroke-width%3D%222.5%22%2F%3E%0A%0A%20%20%3Cpath%20d%3D%22M116%20190c-20%2026-20%2074%202%20106%2013%2019%2035%2026%2047%207%209-14%206-42-6-70-9-21-25-40-43-43Z%22%20fill%3D%22%23b99b6c%22%20stroke%3D%22%23e6d5b2%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M284%20190c20%2026%2020%2074-2%20106-13%2019-35%2026-47%207-9-14-6-42%206-70%209-21%2025-40%2043-43Z%22%20fill%3D%22%23b99b6c%22%20stroke%3D%22%23e6d5b2%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M131%20220c10%2024%2012%2054%204%2072M269%20220c-10%2024-12%2054-4%2072%22%20fill%3D%22none%22%20stroke%3D%22%238d714a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%3Cpath%20d%3D%22M200%20214c-34%200-58%2028-58%2062s24%2056%2058%2056%2058-22%2058-56-24-62-58-62Z%22%20fill%3D%22%23efe2c7%22%20opacity%3D%22.65%22%2F%3E%0A%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b99b6c%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M172%20252c8%2010%2018%2014%2028%2014s20-4%2028-14%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M166%20276c10%2012%2021%2017%2034%2017s24-5%2034-17%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M162%20300c11%2013%2023%2019%2038%2019s27-6%2038-19%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22172%22%20r%3D%2240%22%20fill%3D%22%23141821%22%20stroke%3D%22%23e8b04b%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22172%22%20r%3D%2240%22%20fill%3D%22%23141821%22%20stroke%3D%22%23e8b04b%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22160%22%20cy%3D%22172%22%20r%3D%2227%22%20fill%3D%22url(%23iris)%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22172%22%20r%3D%2227%22%20fill%3D%22url(%23iris)%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22170%22%20rx%3D%2210%22%20ry%3D%2213%22%20fill%3D%22%2312100c%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22240%22%20cy%3D%22170%22%20rx%3D%2210%22%20ry%3D%2213%22%20fill%3D%22%2312100c%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22153%22%20cy%3D%22161%22%20r%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22233%22%20cy%3D%22161%22%20r%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M128%20142c14-10%2034-12%2050-4M272%20142c-14-10-34-12-50-4%22%20fill%3D%22none%22%20stroke%3D%22%23efe4cc%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%3Cpath%20d%3D%22M200%20182l-13%2018h26Z%22%20fill%3D%22url(%23gold)%22%20stroke%3D%22%238a5c18%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M188%20206c4%205%208%207%2012%207s8-2%2012-7%22%20fill%3D%22none%22%20stroke%3D%22%238a5c18%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%3Cg%20filter%3D%22url(%23glow)%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M286%20286l7%2017%2017%207-17%207-7%2017-7-17-17-7%2017-7Z%22%20fill%3D%22%23ffe0a3%22%20opacity%3D%22.9%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22316%22%20cy%3D%22258%22%20r%3D%223%22%20fill%3D%22%23ffe0a3%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="Lumi, coruja mitológica dourada com um olhar sereno" class="mascot" />
+        <div class="mascot-card">
+          <span class="mascot-label">SUA GUIA</span>
+          <strong>Lumi</strong>
+          <small>Guardiã do estudo</small>
+        </div>
+        <div class="float-badge">✦ Ensina antes de cobrar</div>
+      </div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section class="method shell" id="metodo">
+      <div class="section-head"><p class="eyebrow">COMO O LUME FUNCIONA</p><h2>Explicação antes da prova.</h2><p>O mesmo princípio de um bom curso: entender, ver exemplos, praticar, revisar.</p></div>
+      <div class="method-grid">
+        <article class="method-card"><span class="step">01</span><h3>Descubra seu nível</h3><p>Um teste curto estima seu ponto de partida no CEFR, de A1 a C2.</p></article>
+        <article class="method-card"><span class="step">02</span><h3>Siga um plano</h3><p>Módulos e capítulos com explicação, exemplos e exercícios corrigidos.</p></article>
+        <article class="method-card"><span class="step">03</span><h3>Pratique com provas</h3><p>Questões oficiais com fonte e inéditas no estilo dos principais exames.</p></article>
+        <article class="method-card"><span class="step">04</span><h3>Leia e escute</h3><p>Mini-livros do projeto, leitura em voz alta e conversa com a tutora.</p></article>
+      </div>
+    </section>
+
+    <!-- NIVELAMENTO -->
+    <section class="placement shell" id="nivelamento">
+      <div class="placement-panel">
+        <div>
+          <p class="eyebrow">TESTE DE NIVELAMENTO</p>
+          <h2 id="placementTitle">Qual é o seu ponto de partida?</h2>
+          <p id="placementIntro">São 8 perguntas rápidas. O resultado sugere um nível CEFR e monta seu plano inicial.</p>
+          <div class="level-scale" id="levelScale">
+            <span data-level="A1">A1</span><span data-level="A2">A2</span><span data-level="B1">B1</span><span data-level="B2">B2</span><span data-level="C1">C1</span><span data-level="C2">C2</span>
+          </div>
+        </div>
+        <div class="placement-body" id="placementBody">
+          <p class="empty-note">Clique em “Descobrir meu nível” para começar. Você pode refazer o teste quando quiser.</p>
+          <button class="primary-button" onclick="startPlacement()">Começar teste <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURSO -->
+    <section class="course shell" id="curso">
+      <div class="section-head row">
+        <div><p class="eyebrow">TRILHA CEFR · A1 → C2</p><h2>O curso</h2><p>Seis níveis, módulos curtos e aulas jogáveis com explicação antes da prática.</p></div>
+        <span class="pill" id="courseProgress">0 de 12 aulas</span>
+      </div>
+      <div class="level-tabs" id="levelTabs"></div>
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- PRATICAR -->
+    <section class="practice shell" id="praticar">
+      <div class="section-head row">
+        <div><p class="eyebrow">MAIS FORMAS DE ESTUDAR</p><h2>Praticar</h2><p>Atividades curtas para variar o estudo: vocabulário, escuta, soletração e velocidade.</p></div>
+        <span class="pill" id="practiceBadge">4 atividades</span>
+      </div>
+      <div class="practice-grid">
+        <button class="practice-card" onclick="openFlashcards()"><span class="p-icon">▤</span><div><h3>Flashcards</h3><p>Revise palavras com repetição inteligente.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openDictation()"><span class="p-icon">◉</span><div><h3>Ditado</h3><p>Ouça uma frase e escreva o que entendeu.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openHangman()"><span class="p-icon">? </span><div><h3>Forca</h3><p>Descubra a palavra pela dica, letra a letra.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openSpeedQuiz()"><span class="p-icon">⚡</span><div><h3>Quiz relâmpago</h3><p>Responda rápido e some pontos.</p></div><b>→</b></button>
+      </div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+    <section class="library shell" id="biblioteca">
+      <div class="section-head row">
+        <div><p class="eyebrow">MATERIAL PRÓPRIO</p><h2>Biblioteca Lume</h2><p>Mini-livros escritos para este projeto. Abra, leia e consulte quando quiser.</p></div>
+      </div>
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- PROVAS -->
+    <section class="exams shell" id="provas">
+      <div class="section-head row">
+        <div><p class="eyebrow">BANCO DE QUESTÕES</p><h2>Provas e prática</h2><p>Questões oficiais identificadas com fonte, e questões inéditas no estilo de cada exame. Gabarito explicado depois da sua tentativa.</p></div>
+        <span class="pill" id="questionCount">0 questões</span>
+      </div>
+      <div class="exam-filters" id="examFilters"></div>
+      <div class="question-list" id="questionList"></div>
+      <button class="load-more" id="loadMore" onclick="loadMoreQuestions()">Ver mais questões ↓</button>
+    </section>
+
+    <!-- TUTORA -->
+    <section class="tutor shell" id="tutora">
+      <div class="tutor-copy">
+        <p class="eyebrow">TUTORA LOCAL · SEM API PAGA</p>
+        <h2>Escreva. A Lumi corrige e explica.</h2>
+        <p>Ela reconhece erros comuns (concordância, tempo verbal, preposições), explica palavras do dicionário e pratica conversação. Também lê as respostas em voz alta.</p>
+        <ul class="tutor-list">
+          <li>Correção de frases com explicação</li>
+          <li>Mini-dicionário com exemplos</li>
+          <li>Modo conversa e leitura em voz alta</li>
+        </ul>
+      </div>
+      <div class="tutor-panel">
+        <div class="tutor-head"><span class="dot"></span> Lumi · tutora <button class="icon-btn" onclick="toggleVoice()" id="voiceButton" title="Ler em voz alta">🔊</button></div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <form class="chat-form" onsubmit="sendChat(event)">
+          <input id="chatInput" placeholder="Escreva em inglês ou português..." autocomplete="off" />
+          <button type="submit">→</button>
+        </form>
+        <div class="chat-quick"><button onclick="quickChat('Corrija: she don\'t like coffee')">Corrigir frase</button><button onclick="quickChat('O que significa however?')">Significado</button><button onclick="quickChat('Quero praticar conversação.')">Conversar</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div><strong>Lume</strong><p>Inglês com método, gratuito e aberto. Feito para estudar no seu ritmo.</p></div>
+      <div class="footer-links"><a href="#curso">Curso</a><a href="#biblioteca">Biblioteca</a><a href="#provas">Provas</a><a href="#tutora">Tutora</a></div>
+      <p class="footer-note">Progresso salvo apenas neste navegador. Questões oficiais citam fonte e ano. Estatísticas de acerto só aparecem com dados reais.</p>
+    </div>
+  </footer>
+
+  <!-- MODAIS -->
+  <div class="modal" id="lessonModal" aria-hidden="true"><div class="modal-window lesson-window"><button class="close-btn" onclick="closeModal('lessonModal')">×</button><div id="lessonBody"></div></div></div>
+  <div class="modal" id="bookModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('bookModal')">×</button><div id="bookBody"></div></div></div>
+  <div class="modal" id="dashboardModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('dashboardModal')">×</button><div id="dashboardBody"></div></div></div>
+<div class="modal" id="accountModal" aria-hidden="true"><div class="modal-window account-window"><button class="close-btn" onclick="closeModal('accountModal')">×</button><div id="accountBody"></div></div></div>
+<div class="modal" id="practiceModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('practiceModal')">×</button><div id="practiceBody"></div></div></div>
+<div class="modal" id="oauthModal" aria-hidden="true"><div class="modal-window account-window"><button class="close-btn" onclick="closeModal('oauthModal')">×</button><div id="oauthBody"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>window.LUME_STATIC = true;
+// Curso Lume · conteúdo próprio, organizado pelo CEFR.
+window.LUME_LEVELS = [
+  { id: "A1", nome: "Iniciante", desc: "Primeiras palavras, cumprimentos e o verbo to be." },
+  { id: "A2", nome: "Elementar", desc: "Rotina, presente simples, plural e artigos." },
+  { id: "B1", nome: "Intermediário", desc: "Passado, futuro e situações do dia a dia." },
+  { id: "B2", nome: "Intermediário alto", desc: "Present perfect, condicionais e textos longos." },
+  { id: "C1", nome: "Avançado", desc: "Leitura estratégica, escrita formal e argumentação." },
+  { id: "C2", nome: "Domínio", desc: "Nuances, phrasal verbs, tradução e registro." }
+];
+
+window.LUME_LESSONS = [
+  {
+    id: "a1-1", level: "A1", titulo: "Hello! Cumprimentos e apresentações", tempo: "8 min",
+    objetivo: "Cumprimentar, apresentar-se e despedir-se em inglês.",
+    explicacao: [
+      "Comece pelo que você usa todos os dias: hello e hi (olá), good morning (bom dia), good afternoon (boa tarde) e good evening (boa noite ao chegar). Para sair, use good night, goodbye ou see you later.",
+      "Para se apresentar, diga My name is... ou I'm.... Para perguntar, What's your name? e How are you? A resposta natural é I'm fine, thanks ou Not bad."
+    ],
+    exemplos: [
+      { en: "Hi, I'm Ana. What's your name?", pt: "Olá, eu sou a Ana. Qual é o seu nome?" },
+      { en: "Good morning! How are you?", pt: "Bom dia! Como você está?" },
+      { en: "See you later!", pt: "Até mais tarde!" }
+    ],
+    exercicios: [
+      { enunciado: "Como você cumprimenta alguém pela manhã?", alternativas: ["Good night", "Good morning", "Goodbye"], correta: 1, explicacao: "Good morning é usado pela manhã. Good night é despedida noturna." },
+      { enunciado: "\"What's your name?\" significa:", alternativas: ["Qual é a sua idade?", "Qual é o seu nome?", "Onde você mora?"], correta: 1, explicacao: "Name significa nome." }
+    ]
+  },
+  {
+    id: "a1-2", level: "A1", titulo: "O verbo to be: am, is, are", tempo: "9 min",
+    objetivo: "Usar o verbo ser/estar nas formas afirmativa, negativa e interrogativa.",
+    explicacao: [
+      "O verbo to be equivale a ser ou estar: I am, you are, he/she/it is, we are, they are. As contrações são comuns: I'm, you're, he's.",
+      "Na negativa, acrescente not: I am not (I'm not), she is not (isn't), they are not (aren't). Na pergunta, a forma do verbo vem antes do sujeito: Are you ready? Is she a teacher?"
+    ],
+    exemplos: [
+      { en: "I am a student.", pt: "Eu sou estudante." },
+      { en: "She isn't at home.", pt: "Ela não está em casa." },
+      { en: "Are you ready?", pt: "Você está pronto?" }
+    ],
+    exercicios: [
+      { enunciado: "Complete: They ___ my friends.", alternativas: ["is", "are", "am"], correta: 1, explicacao: "They é plural: they are." },
+      { enunciado: "Qual é a negativa correta de \"He is here\"?", alternativas: ["He isn't here.", "He don't here.", "He not is here."], correta: 0, explicacao: "Is + not = isn't (is not)." }
+    ]
+  },
+  {
+    id: "a2-1", level: "A2", titulo: "Presente simples e rotina", tempo: "10 min",
+    objetivo: "Falar de hábitos e rotinas com do/does.",
+    explicacao: [
+      "Use o presente simples para fatos e rotinas: I work, you study, we play. Com he, she ou it, o verbo recebe -s: she works, he studies.",
+      "Negativa e pergunta usam do/does: I don't work. Does she study? Depois de do/does/don't/doesn't, o verbo volta à forma base: she doesn't like (nunca doesn't likes)."
+    ],
+    exemplos: [
+      { en: "I study English every day.", pt: "Eu estudo inglês todos os dias." },
+      { en: "She doesn't work on Sundays.", pt: "Ela não trabalha aos domingos." },
+      { en: "Do you speak Portuguese?", pt: "Você fala português?" }
+    ],
+    exercicios: [
+      { enunciado: "Complete: He ___ to school every day.", alternativas: ["go", "goes", "going"], correta: 1, explicacao: "Com he, o verbo recebe -es: goes." },
+      { enunciado: "Qual frase está correta?", alternativas: ["She don't like tea.", "She doesn't likes tea.", "She doesn't like tea."], correta: 2, explicacao: "She → doesn't, e o verbo fica na base: like." }
+    ]
+  },
+  {
+    id: "a2-2", level: "A2", titulo: "Artigos, plural e there is/are", tempo: "9 min",
+    objetivo: "Usar a/an/the, formar plurais e descrever o que existe.",
+    explicacao: [
+      "Use a antes de som de consoante (a book) e an antes de som de vogal (an apple). The indica algo específico ou já mencionado.",
+      "Plurais costumam receber -s (books), -es depois de certos sons (boxes) e formas irregulares (children, people). Para dizer que algo existe, use there is (singular) e there are (plural)."
+    ],
+    exemplos: [
+      { en: "There is a book on the table.", pt: "Há um livro na mesa." },
+      { en: "There are two children here.", pt: "Há duas crianças aqui." },
+      { en: "I need an umbrella.", pt: "Eu preciso de um guarda-chuva." }
+    ],
+    exercicios: [
+      { enunciado: "Complete: ___ apple a day is good.", alternativas: ["A", "An", "The apple a"], correta: 1, explicacao: "Apple começa com som de vogal: an apple." },
+      { enunciado: "Complete: There ___ many people here.", alternativas: ["is", "are", "be"], correta: 1, explicacao: "People é plural: there are." }
+    ]
+  },
+  {
+    id: "b1-1", level: "B1", titulo: "Passado simples: contando histórias", tempo: "11 min",
+    objetivo: "Narrar ações passadas com regulares, irregulares e did.",
+    explicacao: [
+      "Regulares recebem -ed: worked, played, studied. Irregulares mudam: go → went, see → saw, buy → bought. Use yesterday, last week, in 2019 e ago como marcadores.",
+      "Na negativa e na pergunta, use did + forma base: I didn't go. Did you see it? Nunca use did + passado (did you went está errado)."
+    ],
+    exemplos: [
+      { en: "I went to the market yesterday.", pt: "Eu fui ao mercado ontem." },
+      { en: "She didn't finish the lesson.", pt: "Ela não terminou a lição." },
+      { en: "Did they arrive early?", pt: "Eles chegaram cedo?" }
+    ],
+    exercicios: [
+      { enunciado: "Qual é o passado de \"see\"?", alternativas: ["seed", "saw", "seen"], correta: 1, explicacao: "See é irregular: saw. Seen é o particípio." },
+      { enunciado: "Qual pergunta está correta?", alternativas: ["Did you went?", "Did you go?", "Did you goes?"], correta: 1, explicacao: "Depois de did, use a forma base: go." }
+    ]
+  },
+  {
+    id: "b1-2", level: "B1", titulo: "Futuro: will e going to", tempo: "9 min",
+    objetivo: "Diferenciar decisões imediatas de planos já feitos.",
+    explicacao: [
+      "Will expressa decisão na hora, promessa e previsão: I'll help you. Going to expressa plano já decidido ou evidência visível: I'm going to travel. Look at those clouds: it's going to rain.",
+      "A negativa de will é won't. As perguntas invertem: Will you come? Are you going to study?"
+    ],
+    exemplos: [
+      { en: "I'll call you tonight.", pt: "Eu te ligo hoje à noite." },
+      { en: "We're going to visit our family.", pt: "Nós vamos visitar nossa família." },
+      { en: "It won't be easy.", pt: "Não vai ser fácil." }
+    ],
+    exercicios: [
+      { enunciado: "Olhando para nuvens escuras, o mais natural é:", alternativas: ["It will rain.", "It's going to rain.", "It rained."], correta: 1, explicacao: "Evidência visível pede going to." },
+      { enunciado: "\"I won't go\" significa:", alternativas: ["Eu não vou", "Eu fui", "Eu quero ir"], correta: 0, explicacao: "Won't = will not, indicando futuro negativo." }
+    ]
+  },
+  {
+    id: "b2-1", level: "B2", titulo: "Present perfect: passado ligado ao presente", tempo: "12 min",
+    objetivo: "Usar have/has + particípio com for, since e marcadores de experiência.",
+    explicacao: [
+      "O present perfect liga o passado ao agora: I have studied English for years. Use for com duração (for five years) e since com ponto no tempo (since 2020).",
+      "Use ever, never, already, yet e just para experiências. Não use com tempo definido: diga I saw her yesterday, não I have seen her yesterday."
+    ],
+    exemplos: [
+      { en: "I have lived here since 2020.", pt: "Eu moro aqui desde 2020." },
+      { en: "Have you ever been to New York?", pt: "Você já esteve em Nova York?" },
+      { en: "She has just finished.", pt: "Ela acabou de terminar." }
+    ],
+    exercicios: [
+      { enunciado: "Complete: I have studied English ___ 2019.", alternativas: ["for", "since", "ago"], correta: 1, explicacao: "Since acompanha um ponto no tempo: since 2019." },
+      { enunciado: "Qual frase está correta?", alternativas: ["I have seen her yesterday.", "I saw her yesterday.", "I have see her yesterday."], correta: 1, explicacao: "Com yesterday, use passado simples." }
+    ]
+  },
+  {
+    id: "b2-2", level: "B2", titulo: "Condicionais: hipóteses e arrependimentos", tempo: "12 min",
+    objetivo: "Reconhecer e produzir condicionais reais e irreais.",
+    explicacao: [
+      "Primeira condicional (possível): If I study, I will pass. Segunda (hipótese irreal no presente): If I had time, I would travel. Terceira (passado): If I had studied, I would have passed.",
+      "Regra de ouro: na parte do if, não use will nem would. Use presente, passado ou past perfect."
+    ],
+    exemplos: [
+      { en: "If you heat ice, it melts.", pt: "Se você aquece o gelo, ele derrete." },
+      { en: "If I were you, I would practice.", pt: "Se eu fosse você, eu praticaria." },
+      { en: "If she had known, she would have come.", pt: "Se ela soubesse, teria vindo." }
+    ],
+    exercicios: [
+      { enunciado: "Complete: If I ___ rich, I would travel.", alternativas: ["am", "were", "will be"], correta: 1, explicacao: "Hipótese irreal no presente: if I were." },
+      { enunciado: "Qual frase está correta?", alternativas: ["If I will have time, I would go.", "If I had time, I would go.", "If I would have time, I go."], correta: 1, explicacao: "If + passado, would + base." }
+    ]
+  },
+  {
+    id: "c1-1", level: "C1", titulo: "Leitura estratégica para provas", tempo: "14 min",
+    objetivo: "Aumentar acurácia em textos longos de ENEM, ITA, Naval, CACD e concursos.",
+    explicacao: [
+      "Leia primeiro o comando e as alternativas: elas mostram o que procurar. Depois identifique gênero, propósito e fonte do texto.",
+      "Marcadores de contraste (however, although, despite), causa (therefore, because) e exemplo (for instance) carregam a argumentação. Desconfie de alternativas absolutas (always, never) e das que extrapolam o texto."
+    ],
+    exemplos: [
+      { en: "Although the experiment failed, the team learned a lot.", pt: "Embora o experimento tenha falhado, a equipe aprendeu muito." },
+      { en: "The data suggest, however, a different conclusion.", pt: "Os dados, no entanto, sugerem uma conclusão diferente." }
+    ],
+    exercicios: [
+      { enunciado: "A palavra \"however\" indica:", alternativas: ["conclusão", "contraste", "exemplo"], correta: 1, explicacao: "However introduz contraste: entretanto." },
+      { enunciado: "Em interpretação, a resposta correta deve:", alternativas: ["trazer sua opinião", "estar apoiada no texto", "usar palavras mais difíceis"], correta: 1, explicacao: "A interpretação se apoia no que o texto diz." }
+    ]
+  },
+  {
+    id: "c1-2", level: "C1", titulo: "Escrita formal e conectores", tempo: "12 min",
+    objetivo: "Produzir parágrafos claros com coesão e registro adequado.",
+    explicacao: [
+      "Estrutura de parágrafo: tópico → explicação → exemplo → conclusão. Conectores organizam as ideias: firstly, moreover, in addition, however, therefore, in conclusion.",
+      "Evite gírias e contrações em textos formais. Prefira voz ativa e frases médias. Em e-mails profissionais: Dear..., I am writing to..., Could you please..., Best regards."
+    ],
+    exemplos: [
+      { en: "Moreover, the results indicate a clear improvement.", pt: "Além disso, os resultados indicam uma melhora clara." },
+      { en: "Dear Ms. Silva, I am writing to request information.", pt: "Prezada Sra. Silva, escrevo para solicitar informações." }
+    ],
+    exercicios: [
+      { enunciado: "Qual conector indica conclusão?", alternativas: ["However", "Therefore", "For instance"], correta: 1, explicacao: "Therefore = portanto, indica conclusão." },
+      { enunciado: "Qual opção é mais adequada em e-mail formal?", alternativas: ["Send it now", "Could you please send it?", "I want it"], correta: 1, explicacao: "Could you please é cortês e formal." }
+    ]
+  },
+  {
+    id: "c2-1", level: "C2", titulo: "Nuances: phrasal verbs e collocations", tempo: "13 min",
+    objetivo: "Escolher combinações naturais de palavras em vez de traduções literais.",
+    explicacao: [
+      "Phrasal verbs mudam de sentido com a partícula: give up (desistir), figure out (descobrir), carry out (realizar), bring up (mencionar/criar). O contexto define o sentido.",
+      "Collocations são combinações naturais: make a decision (não do a decision), take a risk, pay attention, heavy rain (não strong rain). Aprenda em blocos, não palavra por palavra."
+    ],
+    exemplos: [
+      { en: "We had to carry out the plan despite the risks.", pt: "Tivemos que executar o plano apesar dos riscos." },
+      { en: "She made a decision and stuck to it.", pt: "Ela tomou uma decisão e a manteve." }
+    ],
+    exercicios: [
+      { enunciado: "Qual combinação é natural?", alternativas: ["do a decision", "make a decision", "take a decision always"], correta: 1, explicacao: "A collocation é make a decision." },
+      { enunciado: "Em \"give up\", a partícula altera o sentido para:", alternativas: ["dar algo", "desistir", "subir"], correta: 1, explicacao: "Give up = desistir." }
+    ]
+  },
+  {
+    id: "c2-2", level: "C2", titulo: "Tradução, registro e ambiguidade", tempo: "15 min",
+    objetivo: "Traduzir sentido e intenção, não palavra por palavra.",
+    explicacao: [
+      "Boa tradução reconstrói o efeito: considere registro (formal/informal), ironia e contexto. \"Despite the delay\" = apesar do atraso; \"due to\" = por causa de.",
+      "Palavras polissêmicas dependem do contexto: \"right\" pode ser certo, direito ou à direita. Reconheça também falsos cognatos: actually (na verdade), eventually (por fim), pretend (fingir), library (biblioteca)."
+    ],
+    exemplos: [
+      { en: "Actually, I don't agree.", pt: "Na verdade, eu não concordo." },
+      { en: "He eventually arrived.", pt: "Ele acabou chegando." }
+    ],
+    exercicios: [
+      { enunciado: "\"Actually\" significa:", alternativas: ["atualmente", "na verdade", "finalmente"], correta: 1, explicacao: "Actually = na verdade. Atualmente é currently." },
+      { enunciado: "A melhor tradução de \"Despite the delay\":", alternativas: ["Por causa do atraso", "Apesar do atraso", "Depois do atraso"], correta: 1, explicacao: "Despite indica contraste: apesar de." }
+    ]
+  }
+];
+
+// Teste de nivelamento: 8 perguntas, do mais fácil ao mais difícil.
+window.LUME_PLACEMENT = [
+  { level: "A1", enunciado: "Complete: I ___ a student.", alternativas: ["am", "is", "are"], correta: 0 },
+  { level: "A1", enunciado: "O que significa \"Good morning\"?", alternativas: ["Boa noite", "Bom dia", "Até logo"], correta: 1 },
+  { level: "A2", enunciado: "Complete: She ___ English every day.", alternativas: ["study", "studies", "studying"], correta: 1 },
+  { level: "A2", enunciado: "Qual é o plural de \"child\"?", alternativas: ["childs", "children", "childes"], correta: 1 },
+  { level: "B1", enunciado: "Qual é o passado de \"go\"?", alternativas: ["goed", "went", "gone"], correta: 1 },
+  { level: "B2", enunciado: "Complete: I have lived here ___ 2020.", alternativas: ["for", "since", "ago"], correta: 1 },
+  { level: "C1", enunciado: "A palavra \"however\" indica:", alternativas: ["conclusão", "contraste", "exemplo"], correta: 1 },
+  { level: "C2", enunciado: "\"Actually\" significa:", alternativas: ["atualmente", "na verdade", "finalmente"], correta: 1 }
+];
+
+window.LUME_LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+// Biblioteca Lume · mini-livros originais escritos para o projeto.
+window.LUME_BOOKS = [
+  {
+    id: "book-pronuncia",
+    titulo: "Pronúncia que se ouve",
+    subtitulo: "Sons do inglês explicados sem complicação",
+    nivel: "A1–A2",
+    cor: "#e8b04b",
+    capitulos: [
+      {
+        titulo: "1. Vogais curtas e longas",
+        paragrafos: [
+          "O inglês diferencia vogais pela duração e pela qualidade do som. Compare ship (/ɪ/, curto e relaxado) com sheep (/iː/, longo e esticado). O mesmo vale para full (/ʊ/) e fool (/uː/).",
+          "Uma dica: em vez de alongar a vogal forçadamente, exagere o sorriso em sheep e relaxe a boca em ship. A diferença aparece mais na boca do que no tempo."
+        ]
+      },
+      {
+        titulo: "2. O som do TH",
+        paragrafos: [
+          "Existem dois th. O soprado, sem vibração, em think, three e math: a língua toca levemente os dentes de cima. O vibrado, em this, mother e they, com a garganta vibrando.",
+          "Nunca troque th por t ou f: think não é sink nem fink. Comece devagar, com a língua visível no espelho, e acelere só quando o som estiver estável."
+        ]
+      },
+      {
+        titulo: "3. O -ed e o ritmo das frases",
+        paragrafos: [
+          "O -ed do passado tem três sons: /t/ depois de som surdo (worked), /d/ depois de som sonoro (played) e /ɪd/ depois de t ou d (studied, wanted).",
+          "Por fim, o inglês é ritmado: palavras importantes ficam mais fortes, as gramaticais mais fracas. Em I want to go, o to quase desaparece: I wanna go. Entender esse ritmo ajuda muito a ouvir nativos."
+        ]
+      }
+    ]
+  },
+  {
+    id: "book-palavras",
+    titulo: "Palavras que enganam",
+    subtitulo: "Falsos cognatos e confusões frequentes",
+    nivel: "B1–B2",
+    cor: "#8fb7a5",
+    capitulos: [
+      {
+        titulo: "1. Falsos cognatos",
+        paragrafos: [
+          "Algumas palavras parecem português, mas não são. Actually significa na verdade (não atualmente, que é currently). Eventually significa por fim (não eventualmente). Pretend é fingir (não pretender, que é intend).",
+          "Outras: library é biblioteca (livraria é bookstore), parents são pais (parentes é relatives) e push é empurrar (puxar é pull). Sempre confirme pelo contexto."
+        ]
+      },
+      {
+        titulo: "2. Borrow ou lend?",
+        paragrafos: [
+          "Borrow é pegar emprestado: Can I borrow your pen? Lend é emprestar, dar a alguém: She lent me her book.",
+          "A regra é direção: quem recebe borrow, quem entrega lend. O mesmo cuidado vale para advice (conselho, substantivo) e advise (aconselhar, verbo), e para make (criar) e do (realizar tarefas)."
+        ]
+      },
+      {
+        titulo: "3. Palavras que mudam com a preposição",
+        paragrafos: [
+          "Depend on (não depend of), married to (não married with), good at (não good in), interested in. Verbos também mudam: explain something to someone, not explain me.",
+          "Aprenda sempre em blocos: interested in music, good at math, afraid of dogs. Frases inteiras ficam na memória melhor que listas soltas."
+        ]
+      }
+    ]
+  },
+  {
+    id: "book-gramatica",
+    titulo: "Gramática essencial para provas",
+    subtitulo: "Tempos verbais, conectores e leitura de alto nível",
+    nivel: "B2–C1",
+    cor: "#c99a9a",
+    capitulos: [
+      {
+        titulo: "1. Tempos verbais que mais aparecem",
+        paragrafos: [
+          "Present simple: fatos e rotinas (She studies). Present perfect: passado ligado ao presente (She has studied). Past simple: ação concluída com tempo definido (She studied yesterday).",
+          "Em provas, procure marcadores: since/for pedem present perfect; yesterday e ago pedem passado; every day pede presente. Depois de did/does, o verbo volta à base."
+        ]
+      },
+      {
+        titulo: "2. Conectores e argumentação",
+        paragrafos: [
+          "Contraste: however, although, despite, whereas. Causa: because, due to, since. Consequência: therefore, thus, as a result. Exemplo: for instance, such as.",
+          "O conector revela a intenção do autor. Num texto de prova, ele costuma ser mais decisivo que o vocabulário difícil."
+        ]
+      },
+      {
+        titulo: "3. Estratégia de leitura",
+        paragrafos: [
+          "Leia o comando e as alternativas antes do texto. Busque a resposta no texto e elimine alternativas absolutas ou que extrapolam o que foi dito.",
+          "Se uma palavra desconhecida aparecer, use prefixos e sufixos: un- (não), re- (de novo), -less (sem), -ful (cheio de). O contexto resolve o resto."
+        ]
+      }
+    ]
+  }
+];
+
+// Banco de questões Lume.
+// Oficiais: enunciado e alternativas do exame, gabarito conferido no PDF do Inep.
+// Textos de obra protegida ficam resumidos, com link do caderno oficial.
+// Inéditas: escritas para o projeto, no estilo de cada exame.
+window.LUME_QUESTIONS = [
+  {
+    id: "enem2020-q4", exame: "ENEM", ano: 2020, numero: 4, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD1.pdf",
+    texto: "A Minor Bird (Robert Frost, 1928) — domínio público: “I have wished a bird would fly away, / And not sing by my house all day; / Have clapped my hands at him from the door / When it seemed as if I could bear no more. / The fault must partly have been in me. / The bird was not to blame for his key. / And of course there must be something wrong / In wanting to silence any song.”",
+    enunciado: "No poema de Robert Frost, as palavras “fault” e “blame” revelam, por parte do eu lírico, uma:",
+    alternativas: ["culpa por não poder cuidar do pássaro.", "atitude errada por querer matar o pássaro.", "necessidade de entender o silêncio do pássaro.", "sensibilização com relação à natureza do pássaro.", "irritação quanto à persistência do canto do pássaro."],
+    correta: 3, nivel: "B2",
+    explicacao: "Gabarito oficial: D. O eu lírico reconhece que o incômodo está nele, não no pássaro, e se sensibiliza com a natureza do animal."
+  },
+  {
+    id: "enem2020-q5", exame: "ENEM", ano: 2020, numero: 5, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D1_CD1.pdf",
+    texto: "Trecho de Americanah (Chimamanda Ngozi Adichie): diálogo entre Aisha, a cabeleireira, e Ifemelu, a cliente, sobre alisamento e cabelo natural.",
+    enunciado: "O posicionamento da cliente é sustentado por argumentos que:",
+    alternativas: ["reforçam um padrão de beleza.", "retratam um conflito de gerações.", "revelam uma atitude de resistência.", "demonstram uma postura de imaturidade.", "evidenciam uma mudança de comportamento."],
+    correta: 2, nivel: "B2",
+    explicacao: "Gabarito oficial: C. Ifemelu defende o cabelo natural e resiste à pressão do padrão do alisamento."
+  },
+  {
+    id: "enem2022-q2", exame: "ENEM", ano: 2022, numero: 2, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD1.pdf",
+    texto: "O texto compara as expectativas de parceiros amorosos na época de Jane Austen com as dos aplicativos de namoro atuais, marcadas por escolhas de fotos e biografias.",
+    enunciado: "O texto aborda relações interpessoais com o objetivo de:",
+    alternativas: ["problematizar o papel de gênero em casamentos modernos.", "apontar a relevância da educação formal na escolha de parceiros.", "comparar a expectativa de parceiros amorosos em épocas distintas.", "discutir o uso de aplicativos para proporcionar encontros românticos.", "valorizar a importância da aparência física na seleção de pretendentes."],
+    correta: 2, nivel: "B2",
+    explicacao: "Gabarito oficial: C. O texto coloca lado a lado as expectativas de parceiros no passado e no presente."
+  },
+  {
+    id: "enem2022-q4", exame: "ENEM", ano: 2022, numero: 4, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D1_CD1.pdf",
+    texto: "Uma adolescente comenta o Instagram: a rede mostra só os destaques da vida dos outros, raramente os pontos negativos, o que pode gerar insegurança.",
+    enunciado: "O termo “downsides” introduz a ideia de que o Instagram é responsável por:",
+    alternativas: ["oferecer recursos de fotografia.", "divulgar problemas dos usuários.", "estimular aceitação dos seguidores.", "provocar ansiedade nos adolescentes.", "aproximar pessoas ao redor do mundo."],
+    correta: 3, nivel: "B2",
+    explicacao: "Gabarito oficial: D. “Downsides” aponta os efeitos negativos, como ansiedade e depressão em adolescentes."
+  },
+  {
+    id: "enem2023-q2", exame: "ENEM", ano: 2023, numero: 2, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D1_CD1.pdf",
+    texto: "No man is an island, / Entire of itself; / Every man is a piece of the continent, / A part of the main. [...] / Any man’s death diminishes me, / Because I am involved in mankind. (John Donne, domínio público)",
+    enunciado: "Nesse poema, a expressão “No man is an island” ressalta o(a):",
+    alternativas: ["medo da morte.", "ideia de conexão.", "conceito de solidão.", "risco de devastação.", "necessidade de empatia."],
+    correta: 1, nivel: "B2",
+    explicacao: "Gabarito oficial: B. A metáfora afirma que ninguém é inteiramente independente: todos fazem parte de um todo."
+  },
+  {
+    id: "enem2024-q3", exame: "ENEM", ano: 2024, numero: 3, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD1.pdf",
+    texto: "A questão relaciona citações atribuídas ao físico Albert Einstein e ao cantor Bob Marley.",
+    enunciado: "A relação entre as citações atribuídas ao físico Albert Einstein e ao cantor e compositor Bob Marley reside na crença de que é necessário:",
+    alternativas: ["dar oportunidade a pessoas que parecem necessitadas.", "identificar contextos que podem representar perigo.", "tirar proveito de situações que podem ser adversas.", "evitar dificuldades que parecem ser intransponíveis.", "contestar circunstâncias que parecem ser harmônicas."],
+    correta: 2, nivel: "B2",
+    explicacao: "Gabarito oficial: C. Ambas as citações reforçam a ideia de aproveitar oportunidades em situações adversas."
+  },
+  {
+    id: "enem2024-q4", exame: "ENEM", ano: 2024, numero: 4, fonte: "Inep",
+    fonteLink: "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D1_CD1.pdf",
+    texto: "A autora relata ter sido repreendida na escola por “talking back” ao tentar explicar a pronúncia do próprio nome, e por falar inglês “like a Mexican”.",
+    enunciado: "O problema abordado nesse texto sobre imigrantes residentes nos Estados Unidos diz respeito aos prejuízos gerados pelo(a):",
+    alternativas: ["repúdio ao sotaque espanhol no uso do inglês.", "resignação diante do apagamento da língua materna.", "escassez de oportunidades de aprendizado do espanhol.", "choque entre falantes de línguas distintas de diferentes gerações.", "concorrência entre as variações linguísticas do inglês e do espanhol."],
+    correta: 0, nivel: "B2",
+    explicacao: "Gabarito oficial: A. O texto denuncia o repúdio ao sotaque espanhol e a pressão para falar um inglês “americano”."
+  },
+  {
+    id: "ita-inedita-1", exame: "ITA/IME", ano: null, fonte: "Inédita · Lume", nivel: "C1",
+    enunciado: "Read: “The committee's decision, however controversial, was grounded in extensive evidence.” The word “however” in this sentence conveys:",
+    alternativas: ["a cause", "a contrast", "an example"],
+    correta: 1,
+    explicacao: "“However controversial” significa “por mais controversa que seja” — uma concessão/contraste. However marca contraste."
+  },
+  {
+    id: "ita-inedita-2", exame: "ITA/IME", ano: null, fonte: "Inédita · Lume", nivel: "C1",
+    enunciado: "Choose the grammatically correct sentence:",
+    alternativas: ["Neither the students nor the teacher were aware of the change.", "Neither the students nor the teacher was aware of the change.", "Neither the students nor the teacher are aware of the change."],
+    correta: 1,
+    explicacao: "Com neither...nor, o verbo concorda com o sujeito mais próximo: the teacher → was."
+  },
+  {
+    id: "naval-inedita-1", exame: "Naval/Militar", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "Complete: If it ___ tomorrow, the training will be canceled.",
+    alternativas: ["rains", "will rain", "rained"],
+    correta: 0,
+    explicacao: "Na oração condicional com if, não se usa will: If it rains, ..."
+  },
+  {
+    id: "naval-inedita-2", exame: "Naval/Militar", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "In “All crew members must report to the deck immediately”, “must” expresses:",
+    alternativas: ["obligation", "possibility", "past habit"],
+    correta: 0,
+    explicacao: "Must expressa obrigação. Possibility seria may/might; past habit seria used to."
+  },
+  {
+    id: "cacd-inedita-1", exame: "CACD/Diplomacia", ano: null, fonte: "Inédita · Lume", nivel: "C1",
+    enunciado: "Choose the most adequate translation for “Despite the setback, negotiations resumed.”:",
+    alternativas: ["Devido ao contratempo, as negociações foram retomadas.", "Apesar do contratempo, as negociações foram retomadas.", "Depois do contratempo, as negociações pararam."],
+    correta: 1,
+    explicacao: "Despite = apesar de. Setback = contratempo; resumed = retomadas."
+  },
+  {
+    id: "cacd-inedita-2", exame: "CACD/Diplomacia", ano: null, fonte: "Inédita · Lume", nivel: "C2",
+    enunciado: "In formal writing, which sentence has the best cohesion?",
+    alternativas: ["The policy failed. It was good. People liked it.", "Although the policy was popular, it failed to deliver results.", "The policy failed, and, but, however it was good."],
+    correta: 1,
+    explicacao: "A opção B usa although para estabelecer contraste claro e mantém registro formal."
+  },
+  {
+    id: "concurso-inedita-1", exame: "Concursos", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "Read: “Applicants are required to submit their documents by Friday.” The word “required” indicates:",
+    alternativas: ["an option", "an obligation", "a suggestion"],
+    correta: 1,
+    explicacao: "To be required to = ser obrigado a. Indica obrigação."
+  },
+  {
+    id: "concurso-inedita-2", exame: "Concursos", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "Complete: The report ___ by the committee last week.",
+    alternativas: ["was approved", "approved", "has approve"],
+    correta: 0,
+    explicacao: "Voz passiva no passado: was + particípio (approved), pois o relatório foi aprovado."
+  },
+  {
+    id: "enem-inedita-1", exame: "ENEM", ano: null, fonte: "Inédita · Lume", nivel: "B1",
+    enunciado: "Em um anúncio: “Save your seat before it's gone!” A intenção principal do anúncio é:",
+    alternativas: ["informar um evento passado", "incentivar uma ação imediata", "descrever um produto técnico"],
+    correta: 1,
+    explicacao: "O imperativo “Save your seat” incentiva uma ação imediata: garanta seu lugar."
+  },
+  {
+    id: "enem-inedita-2", exame: "ENEM", ano: null, fonte: "Inédita · Lume", nivel: "B1",
+    enunciado: "Read: “Learning a language is not about being perfect; it is about being understood.” What is the main idea?",
+    alternativas: ["Perfection is required to learn.", "Communication matters more than perfection.", "Understanding grammar is impossible."],
+    correta: 1,
+    explicacao: "A ideia central: comunicação pesa mais que perfeição."
+  },
+  {
+    id: "kids-inedita-1", exame: "Kids", ano: null, fonte: "Inédita · Lume", nivel: "A1",
+    enunciado: "🐾 Which animal says “woof”?",
+    alternativas: ["Cat", "Dog", "Bird"],
+    correta: 1,
+    explicacao: "Dog = cachorro. A dog says woof."
+  },
+  {
+    id: "kids-inedita-2", exame: "Kids", ano: null, fonte: "Inédita · Lume", nivel: "A1",
+    enunciado: "🎨 What color is a banana?",
+    alternativas: ["Yellow", "Blue", "Purple"],
+    correta: 0,
+    explicacao: "Yellow = amarelo. A banana is yellow."
+  }
+];
+
+// Atividades do Lume · conteúdo original.
+window.LUME_FLASHCARDS = [
+  { en: "however", pt: "entretanto", exemplo: "However, I was tired." },
+  { en: "therefore", pt: "portanto", exemplo: "It was late; therefore, we left." },
+  { en: "despite", pt: "apesar de", exemplo: "Despite the rain, we went out." },
+  { en: "although", pt: "embora", exemplo: "Although it was hard, she finished." },
+  { en: "unless", pt: "a menos que", exemplo: "Unless you study, you won't improve." },
+  { en: "borrow", pt: "pegar emprestado", exemplo: "Can I borrow your pen?" },
+  { en: "lend", pt: "emprestar (dar)", exemplo: "She lent me her book." },
+  { en: "achieve", pt: "alcançar", exemplo: "He achieved his goal." },
+  { en: "improve", pt: "melhorar", exemplo: "Your English will improve." },
+  { en: "advice", pt: "conselho (subst.)", exemplo: "That was good advice." },
+  { en: "advise", pt: "aconselhar (verbo)", exemplo: "I advise you to rest." },
+  { en: "actually", pt: "na verdade", exemplo: "Actually, I don't agree." },
+  { en: "eventually", pt: "por fim", exemplo: "He eventually arrived." },
+  { en: "attend", pt: "comparecer", exemplo: "I attend classes on Mondays." },
+  { en: "pretend", pt: "fingir", exemplo: "The child pretended to be asleep." },
+  { en: "realize", pt: "perceber", exemplo: "I realized my mistake." },
+  { en: "reliable", pt: "confiável", exemplo: "She is a reliable friend." },
+  { en: "challenge", pt: "desafio", exemplo: "Learning English is a challenge." },
+  { en: "knowledge", pt: "conhecimento", exemplo: "Knowledge is power." },
+  { en: "skill", pt: "habilidade", exemplo: "Reading is a useful skill." },
+  { en: "goal", pt: "objetivo", exemplo: "My goal is to speak fluently." },
+  { en: "review", pt: "revisar", exemplo: "Review your notes every week." },
+  { en: "evidence", pt: "evidência", exemplo: "The evidence supports the idea." },
+  { en: "research", pt: "pesquisa", exemplo: "The research shows progress." }
+];
+
+window.LUME_DICTATION = [
+  { nivel: "A1", frase: "My name is Ana.", dica: "Apresentação simples." },
+  { nivel: "A1", frase: "I am a student.", dica: "Verbo to be." },
+  { nivel: "A2", frase: "She studies English every day.", dica: "Terceira pessoa do singular." },
+  { nivel: "A2", frase: "There is a book on the table.", dica: "There is + singular." },
+  { nivel: "B1", frase: "I went to the market yesterday.", dica: "Passado simples." },
+  { nivel: "B1", frase: "We are going to travel next month.", dica: "Futuro com going to." },
+  { nivel: "B2", frase: "I have lived here since 2020.", dica: "Present perfect + since." },
+  { nivel: "B2", frase: "If I had time, I would practice more.", dica: "Condicional irreal." },
+  { nivel: "C1", frase: "Although the results were unclear, the team continued.", dica: "Contraste com although." },
+  { nivel: "C1", frase: "The evidence suggests a different conclusion.", dica: "Vocabulário acadêmico." }
+];
+
+window.LUME_HANGMAN = [
+  { palavra: "LIBRARY", dica: "Lugar com muitos livros (cuidado: não é livraria)." },
+  { palavra: "KNOWLEDGE", dica: "O que se aprende e guarda." },
+  { palavra: "CHALLENGE", dica: "Algo difícil que vale a pena enfrentar." },
+  { palavra: "ADVICE", dica: "Um conselho que você recebe." },
+  { palavra: "BORROW", dica: "Pegar algo emprestado." },
+  { palavra: "IMPROVE", dica: "Ficar melhor." },
+  { palavra: "EVIDENCE", dica: "Prova ou indício de algo." },
+  { palavra: "RESEARCH", dica: "Estudo organizado para descobrir algo." },
+  { palavra: "RELIABLE", dica: "Em quem se pode confiar." },
+  { palavra: "HOWEVER", dica: "Conector de contraste." },
+  { palavra: "THEREFORE", dica: "Conector de conclusão." },
+  { palavra: "ACHIEVE", dica: "Conquistar um objetivo." }
+];
+
+window.LUME_SPEED_QUESTIONS = [
+  { q: "O que significa “borrow”?", options: ["Emprestar (dar)", "Pegar emprestado", "Comprar"], a: 1 },
+  { q: "Complete: She ___ coffee.", options: ["don't like", "doesn't like", "doesn't likes"], a: 1 },
+  { q: "Passado de “go”:", options: ["went", "goed", "gone"], a: 0 },
+  { q: "“However” indica:", options: ["contraste", "conclusão", "exemplo"], a: 0 },
+  { q: "Qual está correto?", options: ["I am 20 years.", "I have 20 years old.", "I am 20 years old."], a: 2 },
+  { q: "O que significa “eventually”?", options: ["eventualmente", "por fim", "atualmente"], a: 1 },
+  { q: "Complete: I have studied ___ 2019.", options: ["for", "since", "ago"], a: 1 },
+  { q: "“Therefore” indica:", options: ["conclusão", "contraste", "tempo"], a: 0 },
+  { q: "Qual é o plural de “child”?", options: ["childs", "children", "childes"], a: 1 },
+  { q: "Qual frase é formal?", options: ["Send it now", "Could you please send it?", "I want it"], a: 1 }
+];
+
+// Lume · lógica local, gratuita e offline.
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+const STORE = "lume.v1";
+
+let state = {
+  level: "A1",
+  completed: [],
+  xp: 0,
+  answered: 0,
+  correct: 0,
+  placementLevel: null,
+  filter: "Todos",
+  questionPage: 6,
+  userName: "",
+  days: [],
+  flashBoxes: {},
+  games: { flashcards: 0, hangmanWins: 0, bestSpeed: 0 }
+};
+
+try {
+  state = { ...state, ...JSON.parse(localStorage.getItem(STORE) || "{}") };
+} catch (e) { /* segue com os padrões */ }
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* sem armazenamento */ }
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); }
+}
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
+}
+$$(".modal").forEach((modal) => modal.addEventListener("click", (event) => {
+  if (event.target === modal) closeModal(modal.id);
+}));
+
+function markOptions(container, chosen, correct) {
+  Array.from(container.children).forEach((button, i) => {
+    button.disabled = true;
+    if (i === correct) button.classList.add("correct");
+    else if (i === chosen) button.classList.add("wrong");
+  });
+}
+
+function showFeedback(id, isCorrect, explanation) {
+  const feedback = document.getElementById(id);
+  if (!feedback) return;
+  feedback.className = "q-feedback show " + (isCorrect ? "success" : "error");
+  feedback.innerHTML = `<strong>${isCorrect ? "Correto." : "Ainda não."}</strong> ${explanation}`;
+}
+
+function registerAnswer(correct) {
+  state.answered += 1;
+  if (correct) { state.correct += 1; state.xp += 10; }
+  registerActivity();
+  save();
+}
+
+/* ---------- Sequência de dias ---------- */
+function todayKey() {
+  const now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function registerActivity() {
+  state.days = state.days || [];
+  const today = todayKey();
+  if (!state.days.includes(today)) state.days = [...state.days, today].slice(-90);
+}
+
+function streakCount() {
+  const days = (state.days || []).slice().sort();
+  if (!days.length) return 0;
+  const date = new Date();
+  let streak = 0;
+  for (;;) {
+    const key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+    if (days.includes(key)) { streak += 1; date.setDate(date.getDate() - 1); }
+    else break;
+  }
+  return streak;
+}
+
+/* ---------- Conta local ---------- */
+const USER_KEY = "lume.user";
+let accountCheck = { a: 0, b: 0 };
+let accountMode = "signup";
+
+function getSavedUser() {
+  try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) { return null; }
+}
+
+function hashPin(pin) {
+  // Hash simples só para não guardar o PIN em texto puro. Não é segurança real.
+  let hash = 5381;
+  for (const char of pin) hash = ((hash << 5) + hash + char.charCodeAt(0)) | 0;
+  return String(hash);
+}
+
+function updateAccountUI() {
+  const label = $("#accountLabel");
+  const avatar = $("#accountAvatar");
+  if (label) label.textContent = state.userName || "Entrar";
+  if (avatar) avatar.textContent = state.userName ? state.userName.charAt(0).toUpperCase() : "✦";
+}
+
+function openAccount() {
+  if (state.userName) renderProfileAccount();
+  else if (getSavedUser()) { accountMode = "login"; renderAccountForm(); }
+  else { accountMode = "signup"; renderAccountForm(); }
+  openModal("accountModal");
+}
+
+function renderProfileAccount() {
+  const user = getSavedUser() || { name: state.userName, createdAt: new Date().toISOString() };
+  const since = new Date(user.createdAt).toLocaleDateString("pt-BR");
+  $("#accountBody").innerHTML = `
+    <p class="eyebrow">SUA CONTA</p>
+    <h2>Olá, ${user.name}.</h2>
+    <p class="modal-sub">Conta criada em ${since}. Seu progresso fica neste navegador.</p>
+    <div class="dash-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="dash-stat"><strong>${state.xp}</strong><small>XP</small></div>
+      <div class="dash-stat"><strong>${state.answered}</strong><small>respostas</small></div>
+      <div class="dash-stat"><strong>${streakCount()}</strong><small>dias seguidos</small></div>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost-button" onclick="logoutAccount()">Sair da conta</button>
+      <button class="reset-btn" onclick="deleteAccount()">Apagar conta</button>
+    </div>
+    <p class="account-note" style="margin-top:14px">Login local de demonstração: não envie senhas reais. Sem servidor, a conta existe só neste navegador.</p>`;
+}
+
+function socialRow() {
+  if (window.LUME_STATIC) return "";
+  return `<div class="social-row">
+      <button class="social-btn" onclick="socialLogin('google')"><span class="social-icon google">G</span> Continuar com Google</button>
+      <button class="social-btn" onclick="socialLogin('github')"><span class="social-icon github">◖</span> Continuar com GitHub</button>
+    </div>
+    <div class="divider"><span>ou use uma conta local</span></div>`;
+}
+
+function renderAccountForm() {
+  accountCheck = { a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) };
+  const isLogin = accountMode === "login";
+  $("#accountBody").innerHTML = `
+    <p class="eyebrow">SUA CONTA</p>
+    <h2>${isLogin ? "Entrar" : "Criar conta"}</h2>
+    <p class="modal-sub">${window.LUME_STATIC ? "Crie uma conta local com nome e PIN. Tudo fica neste navegador." : "Entre com Google ou GitHub, ou use uma conta local."}</p>
+    ${socialRow()}
+    <form class="account-form" onsubmit="${isLogin ? "loginAccount(event)" : "createAccount(event)"}">
+      <label for="accName">Nome</label>
+      <input id="accName" placeholder="Como devemos te chamar?" maxlength="24" required />
+      <label for="accPin">PIN</label>
+      <input id="accPin" type="password" inputmode="numeric" placeholder="4 a 6 números" maxlength="6" required />
+      ${isLogin ? "" : `<label for="accPin2">Confirme o PIN</label><input id="accPin2" type="password" inputmode="numeric" placeholder="Repita o PIN" maxlength="6" required />`}
+      <div class="human-check">
+        <strong>✓ Verificação de humanidade</strong>
+        <div class="check-row"><span>Quanto é <b>${accountCheck.a} + ${accountCheck.b}</b>?</span>
+          <input id="accCheck" inputmode="numeric" placeholder="Resposta" style="max-width:90px" required /></div>
+      </div>
+      <input class="honeypot" tabindex="-1" autocomplete="off" id="accSite" placeholder="website" />
+      <button class="primary-button" type="submit">${isLogin ? "Entrar →" : "Criar minha conta →"}</button>
+    </form>
+    <button class="text-switch" onclick="switchAccountMode()">${isLogin ? "Não tem conta? Criar uma" : "Já tem conta? Entrar"}</button>
+    <p class="account-note">Login e verificação locais de demonstração (soma + campo armadilha). Não é segurança de produção e não substitui um servidor de autenticação.</p>`;
+}
+
+function switchAccountMode() {
+  accountMode = accountMode === "login" ? "signup" : "login";
+  renderAccountForm();
+}
+
+function checkHuman() {
+  const value = Number($("#accCheck").value);
+  if (value !== accountCheck.a + accountCheck.b) { showToast("Verificação incorreta: tente a soma novamente."); return false; }
+  if ($("#accSite").value) { showToast("Verificação falhou."); return false; }
+  return true;
+}
+
+function createAccount(event) {
+  event.preventDefault();
+  const name = $("#accName").value.trim();
+  const pin = $("#accPin").value.trim();
+  const pin2 = $("#accPin2").value.trim();
+  if (name.length < 2) { showToast("Escolha um nome com pelo menos 2 letras."); return; }
+  if (!/^\d{4,6}$/.test(pin)) { showToast("O PIN precisa ter de 4 a 6 números."); return; }
+  if (pin !== pin2) { showToast("Os PINs não coincidem."); return; }
+  if (!checkHuman()) return;
+  localStorage.setItem(USER_KEY, JSON.stringify({ name, pinHash: hashPin(pin), createdAt: new Date().toISOString() }));
+  state.userName = name;
+  registerActivity();
+  save();
+  updateAccountUI();
+  closeModal("accountModal");
+  showToast("Conta criada. Bem-vindo, " + name + "!");
+}
+
+function loginAccount(event) {
+  event.preventDefault();
+  const user = getSavedUser();
+  if (!user) { switchAccountMode(); return; }
+  const name = $("#accName").value.trim();
+  const pin = $("#accPin").value.trim();
+  if (name.toLowerCase() !== user.name.toLowerCase() || hashPin(pin) !== user.pinHash) { showToast("Nome ou PIN incorretos."); return; }
+  if (!checkHuman()) return;
+  state.userName = user.name;
+  registerActivity();
+  save();
+  updateAccountUI();
+  closeModal("accountModal");
+  showToast("Bem-vindo de volta, " + user.name + "!");
+}
+
+function logoutAccount() {
+  state.userName = "";
+  save();
+  updateAccountUI();
+  closeModal("accountModal");
+  showToast("Você saiu da conta.");
+}
+
+function deleteAccount() {
+  if (!confirm("Apagar sua conta e todo o progresso deste navegador?")) return;
+  localStorage.removeItem(USER_KEY);
+  localStorage.removeItem(STORE);
+  location.reload();
+}
+
+/* ---------- Praticar ---------- */
+function practiceShell(title, content) {
+  $("#practiceBody").innerHTML = `<p class="eyebrow">PRATICAR · LUME</p><h2>${title}</h2>${content}`;
+  openModal("practiceModal");
+}
+
+let flashDeck = [];
+let flashIndex = 0;
+let flashRevealed = false;
+
+function openFlashcards() {
+  const boxes = state.flashBoxes || {};
+  flashDeck = [...LUME_FLASHCARDS].sort((a, b) => (boxes[a.en] || 0) - (boxes[b.en] || 0));
+  flashIndex = 0;
+  flashRevealed = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const card = flashDeck[flashIndex];
+  if (!card) { practiceShell("Flashcards", `<p class="modal-sub">Você revisou todo o baralho. Volte depois para revisar.</p>`); return; }
+  const box = (state.flashBoxes || {})[card.en] || 0;
+  practiceShell("Flashcards", `
+    <div class="flash-progress">CARTÃO ${flashIndex + 1} DE ${flashDeck.length} · NÍVEL DE REVISÃO ${box}/4</div>
+    <div class="flash-card ${flashRevealed ? "reveal" : ""}" onclick="flashRevealed = true; renderFlashcard()">
+      <div><div class="flash-word">${card.en}</div>
+      <div class="flash-hint">${flashRevealed ? card.pt + " · " + card.exemplo : "Clique para revelar o significado"}</div></div>
+    </div>
+    ${flashRevealed ? `<div class="flash-actions">
+      <button class="ghost-button" onclick="flashAnswer(false)">Não sabia</button>
+      <button class="primary-button" onclick="flashAnswer(true)">Eu sabia ✓</button>
+    </div>` : ""}`);
+}
+
+function flashAnswer(known) {
+  const card = flashDeck[flashIndex];
+  const boxes = state.flashBoxes || {};
+  boxes[card.en] = Math.max(0, Math.min(4, (boxes[card.en] || 0) + (known ? 1 : -1)));
+  state.flashBoxes = boxes;
+  state.games = state.games || { flashcards: 0, hangmanWins: 0, bestSpeed: 0 };
+  state.games.flashcards = (state.games.flashcards || 0) + 1;
+  if (known) state.xp += 5;
+  registerActivity();
+  save();
+  flashIndex += 1;
+  flashRevealed = false;
+  renderFlashcard();
+}
+
+let dictationIndex = 0;
+
+function openDictation() {
+  dictationIndex = 0;
+  renderDictation();
+}
+
+function renderDictation() {
+  const item = LUME_DICTATION[dictationIndex];
+  if (!item) { practiceShell("Ditado", `<p class="modal-sub">Você fez todos os ditados. Muito bem!</p>`); return; }
+  practiceShell("Ditado", `
+    <p class="modal-sub">Ouça e escreva exatamente a frase. Nível ${item.nivel}.</p>
+    <div class="dictation-box">
+      <div class="dictation-listen" onclick="speakForced('${item.frase.replace(/'/g, "\\'")}')"><span>🔊</span><small>Clique para ouvir de novo</small></div>
+      <input class="dictation-input" id="dictationInput" placeholder="Escreva a frase em inglês..." autocomplete="off" />
+      <div class="modal-actions"><button class="primary-button" onclick="checkDictation()">Conferir →</button><button class="ghost-button" onclick="nextDictation()">Pular</button></div>
+      <div class="q-feedback" id="dictationFeedback"></div>
+    </div>`);
+  speakForced(item.frase);
+}
+
+function normalizeSentence(text) {
+  return text.toLowerCase().replace(/[.,!?;:]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function checkDictation() {
+  const item = LUME_DICTATION[dictationIndex];
+  const answer = normalizeSentence($("#dictationInput").value);
+  const correct = normalizeSentence(item.frase);
+  const feedback = $("#dictationFeedback");
+  if (!answer) { showToast("Escreva a frase antes de conferir."); return; }
+  if (answer === correct) {
+    feedback.className = "q-feedback show success";
+    feedback.innerHTML = `<strong>Perfeito!</strong> Você ouviu certinho: “${item.frase}”`;
+    state.xp += 10;
+    registerActivity();
+    save();
+  } else {
+    feedback.className = "q-feedback show error";
+    feedback.innerHTML = `<strong>Quase.</strong> O correto era: “${item.frase}”. Compare palavra por palavra e ouça de novo.`;
+  }
+}
+
+function nextDictation() {
+  dictationIndex += 1;
+  renderDictation();
+}
+
+function speakForced(text) {
+  if (!("speechSynthesis" in window)) { showToast("Seu navegador não oferece leitura em voz alta."); return; }
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+  const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("en"));
+  if (voice) utterance.voice = voice;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+let hangman = null;
+
+function openHangman() {
+  const item = LUME_HANGMAN[Math.floor(Math.random() * LUME_HANGMAN.length)];
+  hangman = { word: item.palavra, hint: item.dica, guessed: [], lives: 6, won: false, lost: false };
+  renderHangman();
+}
+
+function renderHangman() {
+  const word = hangman.word;
+  const mask = word.split("").map((letter) => hangman.guessed.includes(letter) ? `<span class="guessed">${letter}</span>` : "<span>_</span>").join("");
+  const keyboard = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter) => {
+    const hit = hangman.guessed.includes(letter) && word.includes(letter);
+    const miss = hangman.guessed.includes(letter) && !word.includes(letter);
+    return `<button ${hangman.guessed.includes(letter) ? "disabled" : ""} class="${hit ? "hit" : miss ? "miss" : ""}" onclick="guessLetter('${letter}')">${letter}</button>`;
+  }).join("");
+  const ended = hangman.won || hangman.lost;
+  practiceShell("Forca", `
+    <div class="hangman-top"><span>DICA: ${hangman.hint}</span><span class="hangman-lives">${"♥".repeat(hangman.lives)}${"♡".repeat(6 - hangman.lives)}</span></div>
+    <div class="hangman-word">${mask}</div>
+    <div class="hangman-hint">${hangman.won ? "🎉 Você descobriu a palavra!" : hangman.lost ? `A palavra era: ${word}` : "Escolha uma letra."}</div>
+    <div class="hangman-letters">${keyboard}</div>
+    ${ended ? `<div class="practice-actions"><button class="primary-button" onclick="openHangman()">Nova palavra →</button></div>` : ""}`);
+}
+
+function guessLetter(letter) {
+  if (!hangman || hangman.won || hangman.lost || hangman.guessed.includes(letter)) return;
+  hangman.guessed.push(letter);
+  const word = hangman.word;
+  if (word.includes(letter)) {
+    if (word.split("").every((char) => hangman.guessed.includes(char))) {
+      hangman.won = true;
+      state.xp += 15;
+      state.games = state.games || { flashcards: 0, hangmanWins: 0, bestSpeed: 0 };
+      state.games.hangmanWins = (state.games.hangmanWins || 0) + 1;
+      registerActivity();
+      save();
+    }
+  } else {
+    hangman.lives -= 1;
+    if (hangman.lives <= 0) hangman.lost = true;
+  }
+  renderHangman();
+}
+
+let speed = null;
+
+function openSpeedQuiz() {
+  const questions = [...LUME_SPEED_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 8);
+  speed = { questions, index: 0, score: 0, left: 10, timer: null, locked: false };
+  renderSpeedQuestion();
+}
+
+function renderSpeedQuestion() {
+  clearInterval(speed.timer);
+  const question = speed.questions[speed.index];
+  if (!question) { finishSpeed(); return; }
+  speed.left = 10;
+  speed.locked = false;
+  practiceShell("Quiz relâmpago", `
+    <div class="speed-head"><span>PERGUNTA ${speed.index + 1} DE ${speed.questions.length}</span><span class="speed-score">${speed.score} pts</span></div>
+    <div class="speed-bar"><em id="speedBar" style="width:100%"></em></div>
+    <div class="speed-q">${question.q}</div>
+    <div class="speed-options">${question.options.map((option, i) => `<button onclick="answerSpeed(${i}, this)">${option}</button>`).join("")}</div>`);
+  speed.timer = setInterval(() => {
+    speed.left -= 1;
+    const bar = document.getElementById("speedBar");
+    if (bar) bar.style.width = Math.max(0, (speed.left / 10) * 100) + "%";
+    if (speed.left <= 0) { clearInterval(speed.timer); if (!speed.locked) answerSpeed(-1, null); }
+  }, 1000);
+}
+
+function answerSpeed(chosen, button) {
+  if (!speed || speed.locked) return;
+  speed.locked = true;
+  clearInterval(speed.timer);
+  const question = speed.questions[speed.index];
+  if (button) {
+    Array.from(button.parentElement.children).forEach((option, i) => {
+      option.disabled = true;
+      if (i === question.a) option.classList.add("correct");
+      else if (i === chosen) option.classList.add("wrong");
+    });
+  }
+  if (chosen === question.a) { speed.score += 10; state.xp += 5; }
+  registerActivity();
+  save();
+  setTimeout(() => { speed.index += 1; renderSpeedQuestion(); }, 650);
+}
+
+function finishSpeed() {
+  clearInterval(speed.timer);
+  const best = Math.max(state.games?.bestSpeed || 0, speed.score);
+  state.games = state.games || { flashcards: 0, hangmanWins: 0, bestSpeed: 0 };
+  state.games.bestSpeed = best;
+  save();
+  practiceShell("Quiz relâmpago", `
+    <div class="level-result"><strong>${speed.score} pontos</strong><p>Melhor resultado: ${best}. Cada acerto vale 10 pontos e +5 XP.</p></div>
+    <div class="practice-actions"><button class="primary-button" onclick="openSpeedQuiz()">Jogar de novo →</button></div>`);
+}
+
+/* ---------- Conquistas ---------- */
+function achievements() {
+  const lessons = (state.completed || []).length;
+  const games = state.games || {};
+  return [
+    { icon: "✦", title: "Primeiro passo", desc: "1 aula concluída", done: lessons >= 1 },
+    { icon: "◆", title: "Ritmo", desc: "3 aulas concluídas", done: lessons >= 3 },
+    { icon: "★", title: "100 XP", desc: "Some 100 XP", done: state.xp >= 100 },
+    { icon: "☼", title: "500 XP", desc: "Some 500 XP", done: state.xp >= 500 },
+    { icon: "◈", title: "10 respostas", desc: "Responda 10 questões", done: state.answered >= 10 },
+    { icon: "⌁", title: "3 dias seguidos", desc: "Mantenha a sequência", done: streakCount() >= 3 },
+    { icon: "◒", title: "Nível descoberto", desc: "Faça o teste de nível", done: !!state.placementLevel },
+    { icon: "▤", title: "10 cartões", desc: "Revise 10 flashcards", done: (games.flashcards || 0) >= 10 },
+    { icon: "?", title: "Forca vencida", desc: "Descubra uma palavra", done: (games.hangmanWins || 0) >= 1 }
+  ];
+}
+
+function levelInfo(id) {
+  return LUME_LEVELS.find((level) => level.id === id) || LUME_LEVELS[0];
+}
+
+/* ---------- Curso ---------- */
+function renderLevelTabs() {
+  $("#levelTabs").innerHTML = LUME_LEVELS.map((level) =>
+    `<button class="level-tab ${state.level === level.id ? "selected" : ""}" onclick="setLevel('${level.id}')">${level.id} · ${level.nome}</button>`
+  ).join("");
+}
+
+function setLevel(level) {
+  state.level = level;
+  save();
+  renderLevelTabs();
+  renderCourse();
+}
+
+function renderCourse() {
+  const lessons = LUME_LESSONS.filter((lesson) => lesson.level === state.level);
+  const done = state.completed || [];
+  $("#courseProgress").textContent = `${done.length} de ${LUME_LESSONS.length} aulas`;
+  $("#courseGrid").innerHTML = lessons.map((lesson) => `
+    <button class="lesson-card ${done.includes(lesson.id) ? "done" : ""}" onclick="openLesson('${lesson.id}')">
+      <div class="lesson-meta"><span class="level-badge">${lesson.level}</span><span>${lesson.tempo}</span></div>
+      <h3>${lesson.titulo}</h3>
+      <p>${lesson.objetivo}</p>
+      <span class="card-cta">${done.includes(lesson.id) ? "✓ Concluída · revisar" : "Começar aula →"}</span>
+    </button>`).join("") || '<p class="empty-note">Nenhuma aula neste nível ainda.</p>';
+}
+
+function openLesson(id) {
+  const lesson = LUME_LESSONS.find((item) => item.id === id);
+  const exercises = lesson.exercicios.map((exercise, i) => `
+    <div class="exercise-card">
+      <div class="ex-label">PRÁTICA ${i + 1}</div>
+      <div class="ex-text">${exercise.enunciado}</div>
+      <div class="q-options">${exercise.alternativas.map((alt, j) =>
+        `<button onclick="answerLessonExercise('${lesson.id}',${i},${j},this)">${String.fromCharCode(65 + j)} — ${alt}</button>`).join("")}</div>
+      <div class="q-feedback" id="lesson-f-${lesson.id}-${i}"></div>
+    </div>`).join("");
+  $("#lessonBody").innerHTML = `
+    <div class="lesson-step"><span class="on">1</span> Explicação <span class="on">2</span> Exemplos <span class="on">3</span> Prática</div>
+    <p class="eyebrow">${lesson.level} · ${lesson.tempo}</p>
+    <h2>${lesson.titulo}</h2>
+    <p class="modal-sub">Objetivo: ${lesson.objetivo}</p>
+    <div class="explain">${lesson.explicacao.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
+    ${lesson.exemplos.map((example) => `<div class="example-box"><b>${example.en}</b><span>${example.pt}</span></div>`).join("")}
+    <h3>Pratique agora</h3>
+    ${exercises}
+    <div class="modal-actions">
+      <button class="primary-button" onclick="finishLesson('${lesson.id}')">Concluir aula →</button>
+      <button class="ghost-button" onclick="speakLesson('${lesson.id}')">🔊 Ouvir em inglês</button>
+    </div>`;
+  openModal("lessonModal");
+}
+
+function answerLessonExercise(lessonId, index, chosen, button) {
+  const lesson = LUME_LESSONS.find((item) => item.id === lessonId);
+  const exercise = lesson.exercicios[index];
+  markOptions(button.parentElement, chosen, exercise.correta);
+  showFeedback(`lesson-f-${lessonId}-${index}`, chosen === exercise.correta, exercise.explicacao);
+  registerAnswer(chosen === exercise.correta);
+}
+
+function finishLesson(id) {
+  if (!(state.completed || []).includes(id)) {
+    state.completed = [...(state.completed || []), id];
+    state.xp += 20;
+    save();
+    renderCourse();
+  }
+  closeModal("lessonModal");
+  showToast("Aula concluída. +20 XP");
+}
+
+/* ---------- Nivelamento ---------- */
+let placement = { index: 0, correct: 0 };
+
+function startPlacement() {
+  placement = { index: 0, correct: 0 };
+  document.getElementById("nivelamento").scrollIntoView({ behavior: "smooth" });
+  renderPlacementQuestion();
+}
+
+function renderPlacementQuestion() {
+  const question = LUME_PLACEMENT[placement.index];
+  $("#placementTitle").textContent = "Qual é o seu ponto de partida?";
+  $("#placementBody").innerHTML = `
+    <div class="placement-progress">PERGUNTA ${placement.index + 1} DE ${LUME_PLACEMENT.length}</div>
+    <div class="placement-q">${question.enunciado}</div>
+    <div class="placement-options">${question.alternativas.map((alt, j) =>
+      `<button onclick="answerPlacement(${j})">${alt}</button>`).join("")}</div>`;
+}
+
+function answerPlacement(chosen) {
+  const question = LUME_PLACEMENT[placement.index];
+  if (chosen === question.correta) placement.correct += 1;
+  placement.index += 1;
+  if (placement.index < LUME_PLACEMENT.length) renderPlacementQuestion();
+  else showPlacementResult();
+}
+
+function showPlacementResult() {
+  const map = ["A1", "A1", "A2", "A2", "B1", "B2", "C1", "C2", "C2"];
+  const level = map[Math.min(placement.correct, 8)];
+  state.placementLevel = level;
+  state.level = level;
+  save();
+  renderLevelTabs();
+  renderCourse();
+  const info = levelInfo(level);
+  $("#placementBody").innerHTML = `
+    <div class="level-result"><strong>${level} · ${info.nome}</strong><p>${info.desc} Acertou ${placement.correct} de ${LUME_PLACEMENT.length} perguntas.</p></div>
+    <button class="primary-button" style="margin-top:12px" onclick="document.getElementById('curso').scrollIntoView({behavior:'smooth'})">Ver meu plano →</button>`;
+  $$("#levelScale span").forEach((span) =>
+    span.classList.toggle("on", LUME_LEVEL_ORDER.indexOf(span.dataset.level) <= LUME_LEVEL_ORDER.indexOf(level)));
+}
+
+/* ---------- Biblioteca ---------- */
+let bookView = { id: null, chapter: 0 };
+
+function renderLibrary() {
+  $("#libraryGrid").innerHTML = LUME_BOOKS.map((book) => `
+    <button class="book-card" onclick="openBook('${book.id}')">
+      <div class="book-cover" style="background:linear-gradient(150deg,${book.cor},${book.cor}cc)">
+        <span class="book-level">NÍVEL ${book.nivel}</span>
+        <h3>${book.titulo}</h3>
+        <p>${book.subtitulo}</p>
+      </div>
+      <div class="book-foot"><span>${book.capitulos.length} capítulos · material próprio</span><b>Ler →</b></div>
+    </button>`).join("");
+}
+
+function openBook(id) {
+  bookView = { id, chapter: 0 };
+  renderBook();
+  openModal("bookModal");
+}
+
+function setBookChapter(index) {
+  bookView.chapter = index;
+  renderBook();
+}
+
+function renderBook() {
+  const book = LUME_BOOKS.find((item) => item.id === bookView.id);
+  const chapter = book.capitulos[bookView.chapter];
+  $("#bookBody").innerHTML = `
+    <p class="eyebrow">BIBLIOTECA LUME · NÍVEL ${book.nivel}</p>
+    <h2>${book.titulo}</h2>
+    <p class="modal-sub">${book.subtitulo}</p>
+    <div class="reader-nav">${book.capitulos.map((item, i) =>
+      `<button class="${i === bookView.chapter ? "on" : ""}" onclick="setBookChapter(${i})">${item.titulo.split(".")[0]} · ${item.titulo.split(".").slice(1).join(".").trim().slice(0, 24)}</button>`).join("")}</div>
+    <div class="book-reader">
+      <h3>${chapter.titulo}</h3>
+      ${chapter.paragrafos.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+    </div>
+    <div class="modal-actions">
+      ${bookView.chapter > 0 ? `<button class="ghost-button" onclick="setBookChapter(${bookView.chapter - 1})">← Capítulo anterior</button>` : ""}
+      ${bookView.chapter < book.capitulos.length - 1 ? `<button class="primary-button" onclick="setBookChapter(${bookView.chapter + 1})">Próximo capítulo →</button>` : `<button class="primary-button" onclick="closeModal('bookModal')">Concluir leitura ✓</button>`}
+    </div>`;
+}
+
+/* ---------- Provas ---------- */
+function examNames() {
+  return ["Todos", ...new Set(LUME_QUESTIONS.map((question) => question.exame))];
+}
+
+function renderExamFilters() {
+  $("#examFilters").innerHTML = examNames().map((name) =>
+    `<button class="exam-filter ${state.filter === name ? "selected" : ""}" onclick="setExamFilter('${name}')">${name}</button>`).join("");
+}
+
+function setExamFilter(name) {
+  state.filter = name;
+  state.questionPage = 6;
+  save();
+  renderExamFilters();
+  renderQuestions();
+}
+
+function filteredQuestions() {
+  return state.filter === "Todos" ? LUME_QUESTIONS : LUME_QUESTIONS.filter((question) => question.exame === state.filter);
+}
+
+function renderQuestions() {
+  const list = filteredQuestions();
+  const shown = list.slice(0, state.questionPage);
+  $("#questionCount").textContent = `${LUME_QUESTIONS.length} questões · ${list.length} nesta trilha`;
+  $("#questionList").innerHTML = shown.map((question) => `
+    <div class="question-card">
+      <div class="q-head"><b>${question.exame}${question.ano ? " · " + question.ano : ""}</b><span>${question.fonte}${question.numero ? " · Questão " + question.numero : ""}</span></div>
+      ${question.texto ? `<div class="q-context">${question.texto}</div>` : ""}
+      <div class="q-text">${question.enunciado}</div>
+      <div class="q-options">${question.alternativas.map((alt, j) =>
+        `<button onclick="answerQuestion('${question.id}',${j},this)">${String.fromCharCode(65 + j)} — ${alt}</button>`).join("")}</div>
+      <div class="q-feedback" id="q-f-${question.id}"></div>
+      <div class="q-source"><span>Nível estimado ${question.nivel}</span>${question.fonteLink ? `<a href="${question.fonteLink}" target="_blank" rel="noopener">Prova oficial (Inep) ↗</a>` : "<span>Questão inédita escrita para o Lume</span>"}</div>
+    </div>`).join("");
+  $("#loadMore").style.display = shown.length < list.length ? "block" : "none";
+}
+
+function loadMoreQuestions() {
+  state.questionPage += 6;
+  renderQuestions();
+}
+
+function answerQuestion(id, chosen, button) {
+  const question = LUME_QUESTIONS.find((item) => item.id === id);
+  markOptions(button.parentElement, chosen, question.correta);
+  const letter = String.fromCharCode(65 + question.correta);
+  showFeedback(`q-f-${id}`, chosen === question.correta, `Gabarito: ${letter}. ${question.explicacao}`);
+  registerAnswer(chosen === question.correta);
+}
+
+/* ---------- Tutora ---------- */
+const DICTIONARY = {
+  however: { pt: "entretanto, porém", example: "However, I was tired." },
+  therefore: { pt: "portanto", example: "It was late; therefore, we left." },
+  despite: { pt: "apesar de", example: "Despite the rain, we went out." },
+  although: { pt: "embora", example: "Although it was hard, she finished." },
+  unless: { pt: "a menos que", example: "Unless you study, you won't improve." },
+  borrow: { pt: "pegar emprestado", example: "Can I borrow your pen?" },
+  lend: { pt: "emprestar (dar a alguém)", example: "She lent me her book." },
+  achieve: { pt: "alcançar, conquistar", example: "He achieved his goal." },
+  improve: { pt: "melhorar", example: "Your English will improve with practice." },
+  advice: { pt: "conselho (substantivo)", example: "That was good advice." },
+  advise: { pt: "aconselhar (verbo)", example: "I advise you to rest." },
+  actually: { pt: "na verdade", example: "Actually, I don't agree." },
+  eventually: { pt: "por fim, com o tempo", example: "He eventually arrived." },
+  attend: { pt: "comparecer, frequentar", example: "I attend classes every Monday." },
+  pretend: { pt: "fingir", example: "The child pretended to be asleep." },
+  realize: { pt: "perceber, dar-se conta", example: "I realized my mistake." },
+  reliable: { pt: "confiável", example: "She is a reliable friend." }
+};
+
+const GRAMMAR_FIXES = [
+  { re: /\bi is\b/i, fix: "I am", why: "Com I, use am: I am tired." },
+  { re: /\b(he|she|it) don't\b/i, fix: "$1 doesn't", why: "Com he, she, it, a negação é doesn't: She doesn't like it." },
+  { re: /\b(he|she|it) (go|like|study|work)\b/i, fix: "$1 goes / likes / studies / works", why: "No presente simples, com he, she, it, o verbo recebe -s ou -es." },
+  { re: /\bi have \d+ years?\b/i, fix: "I am ... years old", why: "Idade em inglês usa be: I am 20 years old." },
+  { re: /\bmore better\b/i, fix: "better", why: "Better já é o comparativo de good; não use more." },
+  { re: /\bdid (went|saw|ate)\b/i, fix: "did go / did see / did eat", why: "Depois de did, o verbo fica na forma base." },
+  { re: /\bexplain me\b/i, fix: "explain to me", why: "Explain something TO someone." },
+  { re: /\bdepend of\b/i, fix: "depend on", why: "A preposição correta é on: It depends on you." },
+  { re: /\bmarried with\b/i, fix: "married to", why: "Usa-se married to: She is married to him." },
+  { re: /\bin the weekend\b/i, fix: "on the weekend", why: "Em inglês americano: on the weekend." },
+  { re: /\bpeople is\b/i, fix: "people are", why: "People é plural: people are." },
+  { re: /\bpeoples\b/i, fix: "people", why: "People já é o plural de person." },
+  { re: /\bi am agree\b/i, fix: "I agree", why: "Agree já é verbo; não use am." },
+  { re: /\bmake a question\b/i, fix: "ask a question", why: "Perguntas se 'ask'; make é para criar algo." }
+];
+
+let voiceOn = false;
+
+function pushMessage(role, text) {
+  const box = $("#chatMessages");
+  const message = document.createElement("div");
+  message.className = "chat-msg " + role;
+  message.textContent = text;
+  box.appendChild(message);
+  box.scrollTop = box.scrollHeight;
+  if (role === "lumi") speakText(text);
+}
+
+function lumiRespond(text) {
+  const lower = text.toLowerCase();
+
+  for (const fix of GRAMMAR_FIXES) {
+    if (fix.re.test(text)) {
+      return `Quase! ${fix.why} Tente: “${text.replace(fix.re, fix.fix)}”.`;
+    }
+  }
+
+  if (/significa|meaning|mean|o que é|o que e/.test(lower)) {
+    const word = Object.keys(DICTIONARY).find((key) => lower.includes(key));
+    if (word) return `“${word}” significa “${DICTIONARY[word].pt}”. Exemplo: ${DICTIONARY[word].example}`;
+    return "Ainda não conheço essa palavra no meu mini-dicionário. Escreva a palavra sozinha ou use-a em uma frase e eu tento ajudar pelo contexto.";
+  }
+
+  if (/conversa|conversação|conversacao|praticar|practice|hello|hi\b|oi\b/.test(lower)) {
+    return "Vamos conversar em inglês. Imagine que você chegou a Nova York: “Hi! I just arrived. Could you help me find the subway?” Agora responda em inglês: o que você diria para pedir ajuda?";
+  }
+
+  if (/pista|gramática|gramatica|explica|erro/.test(lower)) {
+    return "Uma pista: identifique o sujeito, o tempo (passado, presente, futuro) e depois o verbo. Me envie sua frase e eu aponto o que está estranho.";
+  }
+
+  if (/\b(i|you|he|she|we|they|the|is|are|am|want|need|like|study|work|go)\b/.test(lower)) {
+    return "Entendi sua frase. Ela está clara! Para praticar mais: reescreva no passado ou transforme em pergunta. Também posso traduzir uma palavra.";
+  }
+
+  return "Posso ajudar de três formas: (1) corrijo uma frase que você escrever, (2) explico o significado de uma palavra do meu dicionário, (3) pratico conversação com você. O que prefere?";
+}
+
+function zebiSay(text) {
+  pushMessage("user", text);
+  pushMessage("lumi", lumiRespond(text));
+}
+
+function sendChat(event) {
+  event.preventDefault();
+  const input = $("#chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  zebiSay(text);
+}
+
+function quickChat(text) { zebiSay(text); }
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  const button = $("#voiceButton");
+  if (button) button.textContent = voiceOn ? "🔇" : "🔊";
+  showToast(voiceOn ? "Leitura em voz alta ativada." : "Leitura em voz alta desativada.");
+}
+
+function speakText(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  const utterance = new SpeechSynthesisUtterance(text);
+  const isEnglish = /\b(the|you|i|is|are|am|study|english|however)\b/i.test(text) && !/[ãõç]/i.test(text);
+  utterance.lang = isEnglish ? "en-US" : "pt-BR";
+  const voices = speechSynthesis.getVoices();
+  const preferred = voices.find((voice) => voice.lang.startsWith(isEnglish ? "en" : "pt"));
+  if (preferred) utterance.voice = preferred;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+function speakLesson(id) {
+  const lesson = LUME_LESSONS.find((item) => item.id === id);
+  if (!lesson) return;
+  if (!("speechSynthesis" in window)) { showToast("Seu navegador não oferece leitura em voz alta."); return; }
+  const text = lesson.explicacao.join(" ") + " " + lesson.exemplos.map((example) => example.en).join(" ");
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  const voices = speechSynthesis.getVoices().filter((voice) => voice.lang.startsWith("en"));
+  if (voices.length) utterance.voice = voices[0];
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+/* ---------- Progresso ---------- */
+function openDashboard() {
+  const accuracy = state.answered ? Math.round((state.correct / state.answered) * 100) : 0;
+  const skills = LUME_LEVELS.map((level) => {
+    const total = LUME_LESSONS.filter((lesson) => lesson.level === level.id).length || 1;
+    const done = (state.completed || []).filter((id) => id.startsWith(level.id.toLowerCase() + "-")).length;
+    return { label: level.id + " · " + level.nome, value: Math.round((done / total) * 100) };
+  });
+  $("#dashboardBody").innerHTML = `
+    <p class="eyebrow">SEU PROGRESSO</p>
+    <h2>${state.placementLevel ? "Nível estimado: " + state.placementLevel : "Sua jornada no Lume"}</h2>
+    <div class="dash-grid">
+      <div class="dash-stat"><strong>${state.xp}</strong><small>XP</small></div>
+      <div class="dash-stat"><strong>${state.answered}</strong><small>respostas</small></div>
+      <div class="dash-stat"><strong>${accuracy}%</strong><small>acertos</small></div>
+      <div class="dash-stat"><strong>${(state.completed || []).length}</strong><small>aulas</small></div>
+      <div class="dash-stat"><strong>${streakCount()}</strong><small>dias seguidos</small></div>
+      <div class="dash-stat"><strong>${state.level}</strong><small>nível atual</small></div>
+    </div>
+    <h3>Conquistas</h3>
+    <div class="badge-grid">${achievements().map((badge) => `
+      <div class="badge ${badge.done ? "on" : ""}"><span>${badge.icon}</span><b>${badge.title}</b><small>${badge.desc}</small></div>`).join("")}</div>
+    <h3 style="margin-top:20px">Progresso por nível CEFR</h3>
+    ${skills.map((skill) => `<div class="skill-row"><span>${skill.label}</span><i><em style="width:${skill.value}%"></em></i><b>${skill.value}%</b></div>`).join("")}
+    <p class="modal-sub" style="margin-top:14px">Tudo fica salvo apenas neste navegador${state.userName ? ", na conta de " + state.userName : ""}.</p>
+    <button class="reset-btn" onclick="resetProgress()">Apagar meu progresso</button>`;
+  openModal("dashboardModal");
+}
+
+function resetProgress() {
+  if (!confirm("Apagar todo o progresso salvo neste navegador?")) return;
+  try { localStorage.removeItem(STORE); } catch (e) { /* nada */ }
+  location.reload();
+}
+
+/* ---------- Inicialização ---------- */
+function initChat() {
+  const box = $("#chatMessages");
+  if (box && !box.children.length) {
+    pushMessage("lumi", "Olá! Sou a Lumi. Escreva uma frase em inglês que eu corrijo, ou pergunte o significado de uma palavra.");
+  }
+}
+
+renderLevelTabs();
+renderCourse();
+renderLibrary();
+renderExamFilters();
+renderQuestions();
+initChat();
+updateAccountUI();
+
+</script>
+</body>
+</html>

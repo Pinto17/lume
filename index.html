@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0b0e13" />
   <style>
 /* Lume · design system */
 :root {
@@ -512,6 +513,112 @@ a { color: inherit; }
 }
 code { font-family: ui-monospace, "Cascadia Code", monospace; color: var(--gold-soft); font-size: 11px; }
 
+/* Práticas */
+.practice { padding: 30px 0 8px; }
+.practice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.practice-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, #161c26, #11161e);
+  padding: 19px; text-align: left; color: var(--text); cursor: pointer; transition: .2s;
+}
+.practice-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 14px 34px #0007; }
+.p-icon { font-size: 24px; color: var(--gold); line-height: 1; }
+.practice-card h3 { font: 600 16px var(--display); margin: 0 0 5px; }
+.practice-card p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.5; }
+.practice-card b { color: var(--gold); align-self: flex-end; }
+.flash-progress { font-size: 10px; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+.flash-card {
+  min-height: 200px; border-radius: 18px; display: grid; place-items: center; text-align: center;
+  padding: 28px; cursor: pointer; border: 1px solid #3b3220;
+  background: radial-gradient(circle at 30% 20%, #2a2213, #141a23 70%);
+  transition: transform .25s, background .25s, border-color .25s;
+}
+.flash-card:hover { transform: scale(1.01); }
+.flash-card.reveal { background: radial-gradient(circle at 30% 20%, #24303a, #121820 70%); border-color: #3b4a58; }
+.flash-word { font: 600 36px var(--display); letter-spacing: -1px; }
+.flash-hint { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.flash-actions, .practice-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+.dictation-box { display: grid; gap: 12px; }
+.dictation-listen { border: 1px solid var(--line); background: #121a24; border-radius: 14px; display: grid; place-items: center; padding: 26px; cursor: pointer; transition: .2s; }
+.dictation-listen:hover { border-color: var(--gold); }
+.dictation-listen span { font-size: 35px; }
+.dictation-listen small { color: var(--muted); font-size: 10px; margin-top: 8px; }
+.dictation-input { width: 100%; background: #0d1219; border: 1px solid var(--line); border-radius: 10px; color: var(--text); padding: 13px; font: 13px var(--body); outline: none; }
+.dictation-input:focus { border-color: var(--gold); }
+.speed-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+.speed-score { color: var(--gold); font-weight: 700; font-size: 13px; }
+.speed-bar { height: 5px; background: #29313c; border-radius: 5px; margin: 12px 0 18px; overflow: hidden; }
+.speed-bar em { display: block; height: 100%; background: linear-gradient(90deg, #b8791e, var(--gold)); transition: width 1s linear; }
+.speed-q { font: 600 20px var(--display); margin-bottom: 14px; line-height: 1.3; }
+.speed-options { display: grid; gap: 8px; }
+.speed-options button { text-align: left; border: 1px solid var(--line); background: #1b222d; color: var(--text); border-radius: 10px; padding: 12px 14px; font: 500 13px var(--body); cursor: pointer; transition: .15s; }
+.speed-options button:hover { border-color: var(--gold); transform: translateX(3px); }
+.writing-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
+.writing-list { display: grid; gap: 10px; }
+.writing-card { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 16px; }
+.w-level { font-size: 9px; letter-spacing: 1.2px; color: var(--gold); font-weight: 700; }
+.w-task { font-size: 13px; line-height: 1.5; margin: 9px 0 11px; }
+.writing-card input { width: 100%; background: #0f141c; border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 11px 12px; font: 12px var(--body); outline: none; }
+.writing-card input:focus { border-color: var(--gold); }
+.w-actions { display: flex; gap: 8px; margin-top: 9px; align-items: center; }
+.w-actions button { border: 1px solid var(--gold); background: var(--gold); color: #1b1408; border-radius: 8px; padding: 8px 12px; font-size: 11px; cursor: pointer; }
+.w-actions button.hint-btn { background: transparent; color: var(--muted); border-color: var(--line); }
+.w-feedback { font-size: 11.5px; line-height: 1.55; margin-top: 10px; display: none; }
+.w-feedback.show { display: block; }
+.w-feedback.ok { color: var(--green); }
+.w-feedback.bad { color: var(--red); }
+.w-feedback ul { margin: 7px 0 0; padding-left: 17px; }
+.mistake-panel { border: 1px solid #3a2630; background: linear-gradient(160deg, #1d1418, #12161d); border-radius: 14px; padding: 17px; position: sticky; top: 90px; }
+.mistake-item { margin: 12px 0; }
+.mistake-item header { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 5px; }
+.mistake-item header b { color: var(--red); }
+.mistake-item i { display: block; height: 4px; background: #2d2a33; border-radius: 4px; }
+.mistake-item em { display: block; height: 100%; background: linear-gradient(90deg, #ff8090, var(--accent, #b11226)); border-radius: 4px; }
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); border-radius: 11px; padding: 11px; text-align: center; opacity: .38; filter: grayscale(1); transition: .2s; }
+.badge.on { opacity: 1; filter: none; border-color: #e8b04b66; background: #1d190f; }
+.badge span { display: block; font-size: 20px; margin-bottom: 5px; }
+.badge b { display: block; font-size: 9.5px; }
+.badge small { color: var(--muted); font-size: 8.5px; }
+.certificate-window { width: min(760px, 94vw); }
+.certificate { border: 1px solid #e8b04b88; border-radius: 14px; padding: 34px; text-align: center; background: radial-gradient(circle at 50% 0%, #241d10, #12161f 65%); }
+.certificate .cert-brand { font: 600 15px var(--display); color: var(--gold); letter-spacing: 2px; }
+.certificate h2 { font: 600 38px var(--display); margin: 18px 0 4px; letter-spacing: -1px; }
+.certificate .cert-level { font: 700 13px var(--body); color: var(--gold); letter-spacing: 3px; }
+.certificate p { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.certificate .cert-name { font: 600 24px var(--display); color: var(--text); margin: 16px 0; border-bottom: 1px solid #3a4452; display: inline-block; padding: 0 24px 6px; }
+.certificate .cert-foot { display: flex; justify-content: space-between; color: #6f7a89; font-size: 9px; margin-top: 22px; letter-spacing: 1px; }
+.certificate-list { display: grid; gap: 8px; margin-top: 14px; }
+.certificate-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 11px; color: var(--muted); }
+.certificate-row b { color: var(--text); }
+.certificate-row button { border: 1px solid var(--gold); background: transparent; color: var(--gold); border-radius: 8px; padding: 6px 10px; font-size: 10px; cursor: pointer; }
+.certificate-row button:disabled { border-color: var(--line); color: #5f6a78; cursor: not-allowed; }
+@media print {
+  body * { visibility: hidden; }
+  #certificateModal, #certificateModal * { visibility: visible; }
+  #certificateModal { position: absolute; inset: 0; background: #fff; }
+  .certificate-window { box-shadow: none; border: 0; }
+  .no-print { display: none !important; }
+  .certificate { background: #fff; color: #111; border-color: #b08a3c; }
+  .certificate p, .certificate .cert-foot { color: #444; }
+  .certificate .cert-name { color: #111; }
+}
+
+/* Tema claro */
+[data-theme="light"] { --ink: #f6f2e9; --ink-2: #efe9dc; --panel: #fffdf8; --panel-2: #f4eee2; --line: #ddd4c3; --text: #1c1f24; --muted: #5f6875; }
+[data-theme="light"] body { background: radial-gradient(900px 500px at 85% -5%, #f1e2c2 0%, transparent 60%), radial-gradient(700px 500px at -10% 30%, #e8eef4 0%, transparent 55%), #f6f2e9; color: #1c1f24; }
+[data-theme="light"] .topbar { background: #f6f2e9e6; border-color: #e2dacb; }
+[data-theme="light"] .method-card, [data-theme="light"] .lesson-card, [data-theme="light"] .practice-card, [data-theme="light"] .question-card, [data-theme="light"] .book-card, [data-theme="light"] .tutor-panel, [data-theme="light"] .modal-window { background: #fffdf8; border-color: #e2dacb; color: #1c1f24; }
+[data-theme="light"] .mascot-card, [data-theme="light"] .float-badge { background: #fffdf8ee; border-color: #e2dacb; color: #1c1f24; }
+[data-theme="light"] .chat-msg.lumi { background: #ece6d8; color: #1c1f24; }
+[data-theme="light"] .q-options button, [data-theme="light"] .speed-options button, [data-theme="light"] .dictation-input, [data-theme="light"] .writing-card input, [data-theme="light"] .chat-form input { background: #fff; color: #1c1f24; }
+[data-theme="light"] .flash-card { background: radial-gradient(circle at 30% 20%, #f6ecd2, #fffdf8 70%); border-color: #dccda9; }
+[data-theme="light"] .q-context, [data-theme="light"] .example-box, [data-theme="light"] .lesson-content { background: #f2ecdf; color: #46505c; }
+[data-theme="light"] .grain { opacity: .15; }
+
+@media (max-width: 1000px) { .practice-grid { grid-template-columns: repeat(2, 1fr); } .writing-layout { grid-template-columns: 1fr; } .mistake-panel { position: static; } }
+@media (max-width: 640px) { .practice-grid { grid-template-columns: 1fr; } .badge-grid { grid-template-columns: repeat(2, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -532,6 +639,7 @@ code { font-family: ui-monospace, "Cascadia Code", monospace; color: var(--gold-
       <a href="#tutora">Tutora</a>
     </nav>
     <div class="top-actions">
+      <button class="ghost-mini theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">◐</button>
       <button class="ghost-mini" onclick="openDashboard()">Meu progresso</button>
       <button class="account-mini" id="accountButton" onclick="openAccount()"><span class="account-avatar" id="accountAvatar">✦</span><span id="accountLabel">Entrar</span></button>
       <button class="primary-mini" onclick="startPlacement()">Descobrir meu nível</button>
@@ -620,6 +728,20 @@ code { font-family: ui-monospace, "Cascadia Code", monospace; color: var(--gold-
       </div>
     </section>
 
+    <!-- PRATICAR -->
+    <section class="practice shell" id="praticar">
+      <div class="section-head row">
+        <div><p class="eyebrow">MAIS FORMAS DE ESTUDAR</p><h2>Praticar</h2><p>Atividades curtas para variar o estudo: vocabulário, escuta, velocidade e escrita corrigida.</p></div>
+        <span class="pill" id="practiceBadge">4 atividades</span>
+      </div>
+      <div class="practice-grid">
+        <button class="practice-card" onclick="openFlashcards()"><span class="p-icon">▤</span><div><h3>Flashcards</h3><p>Revise palavras com repetição inteligente.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openDictation()"><span class="p-icon">◉</span><div><h3>Ditado</h3><p>Ouça uma frase e escreva o que entendeu.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openSpeedQuiz()"><span class="p-icon">⚡</span><div><h3>Quiz relâmpago</h3><p>Responda rápido e some pontos.</p></div><b>→</b></button>
+        <button class="practice-card" onclick="openWriting()"><span class="p-icon">✎</span><div><h3>Escrita corrigida</h3><p>Descubra onde você mais erra.</p></div><b>→</b></button>
+      </div>
+    </section>
+
     <!-- BIBLIOTECA -->
     <section class="library shell" id="biblioteca">
       <div class="section-head row">
@@ -675,6 +797,8 @@ code { font-family: ui-monospace, "Cascadia Code", monospace; color: var(--gold-
   <div class="modal" id="lessonModal" aria-hidden="true"><div class="modal-window lesson-window"><button class="close-btn" onclick="closeModal('lessonModal')">×</button><div id="lessonBody"></div></div></div>
   <div class="modal" id="bookModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('bookModal')">×</button><div id="bookBody"></div></div></div>
   <div class="modal" id="dashboardModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('dashboardModal')">×</button><div id="dashboardBody"></div></div></div>
+<div class="modal" id="practiceModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closePractice()">×</button><div id="practiceBody"></div></div></div>
+<div class="modal" id="certificateModal" aria-hidden="true"><div class="modal-window certificate-window"><button class="close-btn no-print" onclick="closeModal('certificateModal')">×</button><div id="certificateBody"></div><div class="modal-actions no-print"><button class="primary-button" onclick="printCertificate()">Imprimir ou salvar em PDF</button></div></div></div>
 <div class="modal" id="accountModal" aria-hidden="true"><div class="modal-window account-window"><button class="close-btn" onclick="closeModal('accountModal')">×</button><div id="accountBody"></div></div></div>
 <div class="modal" id="practiceModal" aria-hidden="true"><div class="modal-window"><button class="close-btn" onclick="closeModal('practiceModal')">×</button><div id="practiceBody"></div></div></div>
 <div class="modal" id="oauthModal" aria-hidden="true"><div class="modal-window account-window"><button class="close-btn" onclick="closeModal('oauthModal')">×</button><div id="oauthBody"></div></div></div>
@@ -890,6 +1014,102 @@ window.LUME_LESSONS = [
     exercicios: [
       { enunciado: "\"Actually\" significa:", alternativas: ["atualmente", "na verdade", "finalmente"], correta: 1, explicacao: "Actually = na verdade. Atualmente é currently." },
       { enunciado: "A melhor tradução de \"Despite the delay\":", alternativas: ["Por causa do atraso", "Apesar do atraso", "Depois do atraso"], correta: 1, explicacao: "Despite indica contraste: apesar de." }
+    ]
+  },
+  {
+    id: "a1-3", level: "A1", titulo: "Números, horas e datas", tempo: "8 min",
+    objetivo: "Dizer números, que horas são e datas simples.",
+    explicacao: [
+      "Números de 1 a 20: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty. Dezenas: thirty, forty, fifty, sixty, seventy, eighty, ninety, hundred.",
+      "Para horas: It's three o'clock. It's half past four (4h30). It's a quarter past five (5h15). Datas usam ordinais: January first (1 de janeiro), May fifth (5 de maio)."
+    ],
+    exemplos: [
+      { en: "It's ten o'clock.", pt: "São dez horas." },
+      { en: "My birthday is on March second.", pt: "Meu aniversário é em 2 de março." }
+    ],
+    exercicios: [
+      { enunciado: "Como se diz 9h30?", alternativas: ["It's half past nine.", "It's nine half.", "It's quarter nine."], correta: 0, explicacao: "Meia hora depois das 9 = half past nine." },
+      { enunciado: "Qual é a data \"May fifth\"?", alternativas: ["5 de maio", "5 de março", "15 de maio"], correta: 0, explicacao: "May = maio; fifth = quinto." }
+    ]
+  },
+  {
+    id: "a2-3", level: "A2", titulo: "Preposições de lugar e tempo", tempo: "9 min",
+    objetivo: "Usar in, on e at sem confusão.",
+    explicacao: [
+      "Tempo: in para meses, anos e períodos (in May, in 2026, in the morning); on para dias e datas (on Monday, on July 4th); at para horas e momentos exatos (at 8 o'clock, at night).",
+      "Lugar: in dentro (in the room), on sobre (on the table), at em um ponto (at the bus stop). Exceções comuns: at home, at work, in bed."
+    ],
+    exemplos: [
+      { en: "I study in the morning.", pt: "Eu estudo de manhã." },
+      { en: "We meet at the station on Friday.", pt: "Nos encontramos na estação na sexta." }
+    ],
+    exercicios: [
+      { enunciado: "Complete: My birthday is ___ May.", alternativas: ["in", "on", "at"], correta: 0, explicacao: "Meses usam in: in May." },
+      { enunciado: "Complete: The class starts ___ 7 o'clock.", alternativas: ["in", "on", "at"], correta: 2, explicacao: "Horas usam at: at 7 o'clock." }
+    ]
+  },
+  {
+    id: "b1-3", level: "B1", titulo: "Perguntas: do, did, have", tempo: "10 min",
+    objetivo: "Formar perguntas nos principais tempos verbais.",
+    explicacao: [
+      "Perguntas com auxiliar invertem a ordem: Do you work here? Did she call? Have they arrived? O verbo principal fica na forma base depois de do/does/did.",
+      "Com o verbo to be ou modal, não há auxiliar extra: Are you ready? Can you help me? No present perfect, o auxiliar é have/has: Have you seen it?"
+    ],
+    exemplos: [
+      { en: "Does he study at night?", pt: "Ele estuda à noite?" },
+      { en: "Did you finish the exercise?", pt: "Você terminou o exercício?" },
+      { en: "Have you ever been here?", pt: "Você já esteve aqui?" }
+    ],
+    exercicios: [
+      { enunciado: "Qual pergunta está correta?", alternativas: ["Did you went?", "Did you go?", "Did you goes?"], correta: 1, explicacao: "Depois de did, o verbo fica na base: go." },
+      { enunciado: "Complete: ___ she live in Brazil?", alternativas: ["Do", "Does", "Is"], correta: 1, explicacao: "She usa does: Does she live...?" }
+    ]
+  },
+  {
+    id: "b2-3", level: "B2", titulo: "Voz passiva", tempo: "11 min",
+    objetivo: "Reconhecer e formar estruturas passivas.",
+    explicacao: [
+      "Voz passiva usa be + particípio: The report was approved. English is spoken worldwide. O foco sai de quem faz e passa para o que acontece.",
+      "Para dizer quem praticou a ação, use by: The book was written by Machado de Assis. Em provas, a passiva aparece muito em textos acadêmicos e oficiais."
+    ],
+    exemplos: [
+      { en: "The decision was made yesterday.", pt: "A decisão foi tomada ontem." },
+      { en: "Portuguese is spoken in Brazil.", pt: "Português é falado no Brasil." }
+    ],
+    exercicios: [
+      { enunciado: "Complete: The letter ___ yesterday.", alternativas: ["sent", "was sent", "sends"], correta: 1, explicacao: "Carta foi enviada: was sent (passiva)." },
+      { enunciado: "Qual frase está na voz passiva?", alternativas: ["The chef cooked the meal.", "The meal was cooked by the chef.", "The chef is cooking."], correta: 1, explicacao: "Be + particípio = passiva." }
+    ]
+  },
+  {
+    id: "c1-3", level: "C1", titulo: "Argumentação: tese, evidência, conclusão", tempo: "13 min",
+    objetivo: "Mapear a estrutura de textos argumentativos.",
+    explicacao: [
+      "Um argumento tem tese (opinião central), evidências (dados, exemplos, citações) e conclusão. Reconhecer essa estrutura ajuda a responder questões de propósito, ponto de vista e inferência.",
+      "Cuidado com generalizações, apelos emocionais e correlação tratada como causa. Em provas, pergunte sempre: qual é a afirmação do autor e o que ela realmente sustenta?"
+    ],
+    exemplos: [
+      { en: "Although remote work saves time, it can blur the line between rest and labor.", pt: "Embora o trabalho remoto economize tempo, ele pode borrar a linha entre descanso e trabalho." }
+    ],
+    exercicios: [
+      { enunciado: "A tese de um texto argumentativo é:", alternativas: ["a opinião central defendida", "a lista de referências", "o título"], correta: 0, explicacao: "Tese é a ideia central que o autor defende." },
+      { enunciado: "\"Although\" sinaliza:", alternativas: ["causa", "contraste", "exemplo"], correta: 1, explicacao: "Although indica concessão/contraste." }
+    ]
+  },
+  {
+    id: "c2-3", level: "C2", titulo: "Registro, ironia e ambiguidade", tempo: "14 min",
+    objetivo: "Perceber intenção e tom além do sentido literal.",
+    explicacao: [
+      "Registro é o grau de formalidade: informal (kids, stuff), neutro (children, things) e formal (minor students, matters). Misturar registros sem intenção pode soar inadequado.",
+      "Ironia diz o oposto do que se quer expressar, geralmente pelo contexto. Ambiguidade pode ser lexical (banco = bank/bench) ou estrutural. Em tradução e provas, o contexto é o juiz."
+    ],
+    exemplos: [
+      { en: "Oh, great. Another delay.", pt: "Ótimo. Mais um atraso. (provavelmente irônico)" },
+      { en: "The bank was closed, so we sat on a bench.", pt: "O banco estava fechado, então sentamos no banco da praça." }
+    ],
+    exercicios: [
+      { enunciado: "\"Oh, great. Another delay.\" provavelmente expressa:", alternativas: ["entusiasmo sincero", "ironia", "pedido formal"], correta: 1, explicacao: "O contexto indica o oposto: ironia." },
+      { enunciado: "A palavra \"bank\" no texto é ambígua porque pode significar:", alternativas: ["instituição financeira ou banco de praça", "apenas dinheiro", "apenas rio"], correta: 0, explicacao: "Bank tem mais de um sentido; o contexto resolve." }
     ]
   }
 ];
@@ -1153,10 +1373,80 @@ window.LUME_QUESTIONS = [
     alternativas: ["Yellow", "Blue", "Purple"],
     correta: 0,
     explicacao: "Yellow = amarelo. A banana is yellow."
+  },
+  {
+    id: "enem-inedita-3", exame: "ENEM", ano: null, fonte: "Inédita · Lume", nivel: "B1",
+    enunciado: "Read: “The campaign encourages people to recycle because small habits can have a big impact.” The word “because” introduces:",
+    alternativas: ["a contrast", "a cause", "an example"],
+    correta: 1,
+    explicacao: "Because introduz causa: o motivo pelo qual a campanha incentiva o hábito."
+  },
+  {
+    id: "enem-inedita-4", exame: "ENEM", ano: null, fonte: "Inédita · Lume", nivel: "B1",
+    enunciado: "In “Although the app is free, it collects personal data”, the author's purpose is to:",
+    alternativas: ["praise the app", "present a trade-off", "teach how to code"],
+    correta: 1,
+    explicacao: "Although mostra um contraste: grátis, mas coleta dados. O propósito é apresentar um trade-off."
+  },
+  {
+    id: "ita-inedita-3", exame: "ITA/IME", ano: null, fonte: "Inédita · Lume", nivel: "C1",
+    enunciado: "Choose the correct option: “Had I known about the deadline, I ___ earlier.”",
+    alternativas: ["would submit", "would have submitted", "will submit"],
+    correta: 1,
+    explicacao: "Condicional invertida de terceira forma: Had I known... I would have submitted."
+  },
+  {
+    id: "ita-inedita-4", exame: "ITA/IME", ano: null, fonte: "Inédita · Lume", nivel: "C1",
+    enunciado: "The sentence “The results, albeit promising, require further investigation” means that the results:",
+    alternativas: ["are definitive", "are promising but need more study", "were rejected"],
+    correta: 1,
+    explicacao: "Albeit = embora. Promissores, porém precisam de mais investigação."
+  },
+  {
+    id: "naval-inedita-3", exame: "Naval/Militar", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "Complete: The captain ordered that the crew ___ ready at dawn.",
+    alternativas: ["be", "is", "was"],
+    correta: 0,
+    explicacao: "Após ordered that, usa-se o subjuntivo: be."
+  },
+  {
+    id: "naval-inedita-4", exame: "Naval/Militar", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "In “Radar contact was lost shortly after takeoff”, the passive voice emphasizes:",
+    alternativas: ["who lost the contact", "the contact itself", "the takeoff time"],
+    correta: 1,
+    explicacao: "Na passiva, o foco vai para o objeto da ação: o contato de radar."
+  },
+  {
+    id: "cacd-inedita-3", exame: "CACD/Diplomacia", ano: null, fonte: "Inédita · Lume", nivel: "C2",
+    enunciado: "Choose the most appropriate formal register:",
+    alternativas: ["Hey, the embassy is closed, so tough luck.", "Please be advised that the embassy will be closed.", "The embassy? Closed, deal with it."],
+    correta: 1,
+    explicacao: "“Please be advised that” é registro formal e cortês, adequado a comunicação oficial."
+  },
+  {
+    id: "concurso-inedita-3", exame: "Concursos", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "Complete: By the time the audit arrived, the documents ___ already filed.",
+    alternativas: ["had been", "have been", "were being"],
+    correta: 0,
+    explicacao: "Ação anterior a outra no passado, na passiva: had been filed."
+  },
+  {
+    id: "concurso-inedita-4", exame: "Concursos", ano: null, fonte: "Inédita · Lume", nivel: "B2",
+    enunciado: "In “Not only did the measure reduce costs, but it also improved quality”, the structure “Not only... but also” emphasizes:",
+    alternativas: ["a restriction", "two positive results", "a contradiction"],
+    correta: 1,
+    explicacao: "Not only... but also destaca dois resultados: reduziu custos e melhorou a qualidade."
+  },
+  {
+    id: "kids-inedita-3", exame: "Kids", ano: null, fonte: "Inédita · Lume", nivel: "A1",
+    enunciado: "🔢 How do you say “cinco”?",
+    alternativas: ["Four", "Five", "Nine"],
+    correta: 1,
+    explicacao: "Five = cinco."
   }
 ];
 
-// Atividades do Lume · conteúdo original.
+// Práticas do Lume · conteúdo original.
 window.LUME_FLASHCARDS = [
   { en: "however", pt: "entretanto", exemplo: "However, I was tired." },
   { en: "therefore", pt: "portanto", exemplo: "It was late; therefore, we left." },
@@ -1177,39 +1467,20 @@ window.LUME_FLASHCARDS = [
   { en: "reliable", pt: "confiável", exemplo: "She is a reliable friend." },
   { en: "challenge", pt: "desafio", exemplo: "Learning English is a challenge." },
   { en: "knowledge", pt: "conhecimento", exemplo: "Knowledge is power." },
-  { en: "skill", pt: "habilidade", exemplo: "Reading is a useful skill." },
-  { en: "goal", pt: "objetivo", exemplo: "My goal is to speak fluently." },
-  { en: "review", pt: "revisar", exemplo: "Review your notes every week." },
-  { en: "evidence", pt: "evidência", exemplo: "The evidence supports the idea." },
-  { en: "research", pt: "pesquisa", exemplo: "The research shows progress." }
+  { en: "evidence", pt: "evidência", exemplo: "The evidence supports the idea." }
 ];
 
 window.LUME_DICTATION = [
-  { nivel: "A1", frase: "My name is Ana.", dica: "Apresentação simples." },
-  { nivel: "A1", frase: "I am a student.", dica: "Verbo to be." },
-  { nivel: "A2", frase: "She studies English every day.", dica: "Terceira pessoa do singular." },
-  { nivel: "A2", frase: "There is a book on the table.", dica: "There is + singular." },
-  { nivel: "B1", frase: "I went to the market yesterday.", dica: "Passado simples." },
-  { nivel: "B1", frase: "We are going to travel next month.", dica: "Futuro com going to." },
-  { nivel: "B2", frase: "I have lived here since 2020.", dica: "Present perfect + since." },
-  { nivel: "B2", frase: "If I had time, I would practice more.", dica: "Condicional irreal." },
-  { nivel: "C1", frase: "Although the results were unclear, the team continued.", dica: "Contraste com although." },
-  { nivel: "C1", frase: "The evidence suggests a different conclusion.", dica: "Vocabulário acadêmico." }
-];
-
-window.LUME_HANGMAN = [
-  { palavra: "LIBRARY", dica: "Lugar com muitos livros (cuidado: não é livraria)." },
-  { palavra: "KNOWLEDGE", dica: "O que se aprende e guarda." },
-  { palavra: "CHALLENGE", dica: "Algo difícil que vale a pena enfrentar." },
-  { palavra: "ADVICE", dica: "Um conselho que você recebe." },
-  { palavra: "BORROW", dica: "Pegar algo emprestado." },
-  { palavra: "IMPROVE", dica: "Ficar melhor." },
-  { palavra: "EVIDENCE", dica: "Prova ou indício de algo." },
-  { palavra: "RESEARCH", dica: "Estudo organizado para descobrir algo." },
-  { palavra: "RELIABLE", dica: "Em quem se pode confiar." },
-  { palavra: "HOWEVER", dica: "Conector de contraste." },
-  { palavra: "THEREFORE", dica: "Conector de conclusão." },
-  { palavra: "ACHIEVE", dica: "Conquistar um objetivo." }
+  { nivel: "A1", frase: "My name is Ana." },
+  { nivel: "A1", frase: "I am a student." },
+  { nivel: "A2", frase: "She studies English every day." },
+  { nivel: "A2", frase: "There is a book on the table." },
+  { nivel: "B1", frase: "I went to the market yesterday." },
+  { nivel: "B1", frase: "We are going to travel next month." },
+  { nivel: "B2", frase: "I have lived here since 2020." },
+  { nivel: "B2", frase: "If I had time, I would practice more." },
+  { nivel: "C1", frase: "Although the results were unclear, the team continued." },
+  { nivel: "C1", frase: "The evidence suggests a different conclusion." }
 ];
 
 window.LUME_SPEED_QUESTIONS = [
@@ -1221,8 +1492,74 @@ window.LUME_SPEED_QUESTIONS = [
   { q: "O que significa “eventually”?", options: ["eventualmente", "por fim", "atualmente"], a: 1 },
   { q: "Complete: I have studied ___ 2019.", options: ["for", "since", "ago"], a: 1 },
   { q: "“Therefore” indica:", options: ["conclusão", "contraste", "tempo"], a: 0 },
-  { q: "Qual é o plural de “child”?", options: ["childs", "children", "childes"], a: 1 },
+  { q: "Plural de “child”:", options: ["childs", "children", "childes"], a: 1 },
   { q: "Qual frase é formal?", options: ["Send it now", "Could you please send it?", "I want it"], a: 1 }
+];
+
+window.LUME_WRITING = [
+  {
+    id: "w1", nivel: "A1", instrucao: "Traduza: Eu sou estudante.",
+    esperado: ["i am a student", "i'm a student"],
+    erros: [
+      { padrao: "\\bi is\\b", tipo: "Verbo to be", dica: "Com I, use am: I am." },
+      { padrao: "\\bi have student\\b", tipo: "Verbo errado", dica: "Para identidade, use to be: I am a student." }
+    ]
+  },
+  {
+    id: "w2", nivel: "A2", instrucao: "Traduza: Ela estuda inglês todos os dias.",
+    esperado: ["she studies english every day"],
+    erros: [
+      { padrao: "^she study\\b", tipo: "Concordância verbal", dica: "Com she/he/it, o verbo recebe -s: studies." },
+      { padrao: "every days", tipo: "Plural", dica: "Com every, use singular: every day." },
+      { padrao: "study in english", tipo: "Preposição", dica: "Sem preposição: study English." }
+    ]
+  },
+  {
+    id: "w3", nivel: "A2", instrucao: "Traduza: Eles foram ao mercado ontem.",
+    esperado: ["they went to the market yesterday"],
+    erros: [
+      { padrao: "they goed", tipo: "Verbo irregular", dica: "O passado de go é went." },
+      { padrao: "yesterday they go\\b", tipo: "Tempo verbal", dica: "Yesterday pede passado: went." }
+    ]
+  },
+  {
+    id: "w4", nivel: "B1", instrucao: "Traduza: Eu tenho 20 anos.",
+    esperado: ["i am 20 years old", "i'm 20 years old"],
+    erros: [
+      { padrao: "i have \\d+ years", tipo: "Idade (be x have)", dica: "Idade em inglês usa be: I am 20 years old." }
+    ]
+  },
+  {
+    id: "w5", nivel: "B1", instrucao: "Traduza: Ela não gosta de café.",
+    esperado: ["she doesn't like coffee", "she does not like coffee"],
+    erros: [
+      { padrao: "she don't", tipo: "Auxiliar", dica: "Com she, use doesn't." },
+      { padrao: "doesn't likes", tipo: "Auxiliar + verbo", dica: "Depois de doesn't, o verbo fica na base: like." }
+    ]
+  },
+  {
+    id: "w6", nivel: "B2", instrucao: "Traduza: Se eu tivesse tempo, eu viajaria.",
+    esperado: ["if i had time i would travel"],
+    erros: [
+      { padrao: "if i would have", tipo: "Condicional", dica: "Na parte do if, não use would: If I had time..." },
+      { padrao: "if i have time i would", tipo: "Condicional", dica: "Hipótese irreal pede had na parte do if." }
+    ]
+  },
+  {
+    id: "w7", nivel: "B2", instrucao: "Traduza: Eu moro aqui desde 2020.",
+    esperado: ["i have lived here since 2020", "i have been living here since 2020"],
+    erros: [
+      { padrao: "i live here since", tipo: "Present perfect", dica: "Desde um ponto no passado: I have lived here since..." },
+      { padrao: "for 2020", tipo: "Since x for", dica: "Com ano específico, use since. For indica duração." }
+    ]
+  },
+  {
+    id: "w8", nivel: "C1", instrucao: "Traduza: Ele me explicou a regra.",
+    esperado: ["he explained the rule to me"],
+    erros: [
+      { padrao: "he explained me", tipo: "Verbo + preposição", dica: "Explain something TO someone." }
+    ]
+  }
 ];
 
 // Lume · lógica local, gratuita e offline.
@@ -1992,13 +2329,14 @@ function zebiSay(text) {
   pushMessage("lumi", lumiRespond(text));
 }
 
-function sendChat(event) {
+async function sendChat(event) {
   event.preventDefault();
   const input = $("#chatInput");
   const text = input.value.trim();
   if (!text) return;
   input.value = "";
-  zebiSay(text);
+  pushMessage("user", text);
+  pushMessage("lumi", await askLumi(text));
 }
 
 function quickChat(text) { zebiSay(text); }
@@ -2059,6 +2397,13 @@ function openDashboard() {
       <div class="badge ${badge.done ? "on" : ""}"><span>${badge.icon}</span><b>${badge.title}</b><small>${badge.desc}</small></div>`).join("")}</div>
     <h3 style="margin-top:20px">Progresso por nível CEFR</h3>
     ${skills.map((skill) => `<div class="skill-row"><span>${skill.label}</span><i><em style="width:${skill.value}%"></em></i><b>${skill.value}%</b></div>`).join("")}
+    <h3 style="margin-top:20px">Certificados</h3>
+    <div class="certificate-list">${LUME_LEVELS.map((level) => {
+      const progress = levelProgress(level.id);
+      const missing = progress.total - progress.done;
+      return `<div class="certificate-row"><span><b>${level.id}</b> · ${level.nome} <small>(${progress.done}/${progress.total} aulas)</small></span>
+        <button ${progress.complete ? "" : "disabled"} onclick="openCertificate('${level.id}')">${progress.complete ? "Gerar certificado" : "Faltam " + missing}</button></div>`;
+    }).join("")}</div>
     <p class="modal-sub" style="margin-top:14px">Tudo fica salvo apenas neste navegador${state.userName ? ", na conta de " + state.userName : ""}.</p>
     <button class="reset-btn" onclick="resetProgress()">Apagar meu progresso</button>`;
   openModal("dashboardModal");
@@ -2068,6 +2413,134 @@ function resetProgress() {
   if (!confirm("Apagar todo o progresso salvo neste navegador?")) return;
   try { localStorage.removeItem(STORE); } catch (e) { /* nada */ }
   location.reload();
+}
+
+/* ---------- Tema ---------- */
+function applyTheme() {
+  const theme = state.theme || "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+  const button = $("#themeToggle");
+  if (button) button.textContent = theme === "light" ? "☀" : "◐";
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  save();
+  applyTheme();
+  showToast(state.theme === "light" ? "Tema claro ativado." : "Tema escuro ativado.");
+}
+
+/* ---------- Escrita corrigida ---------- */
+function normalizeAnswer(text) {
+  return text.toLowerCase().trim().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").replace(/[.!?]+$/, "");
+}
+
+function openWriting() {
+  const done = state.writingDone || [];
+  $("#practiceBody").innerHTML = `
+    <p class="eyebrow">PRATICAR · LUME</p><h2>Escrita corrigida</h2>
+    <p class="modal-sub">Escreva em inglês. A correção aponta o tipo de erro e explica o porquê.</p>
+    <div class="writing-layout">
+      <div class="writing-list">${LUME_WRITING.map((item) => `
+        <div class="writing-card">
+          <div class="w-level">${item.nivel} · TRADUZA PARA O INGLÊS</div>
+          <div class="w-task">${item.instrucao}</div>
+          <input id="w-input-${item.id}" placeholder="Sua frase em inglês..." autocomplete="off" />
+          <div class="w-actions"><button onclick="checkWriting('${item.id}')">Corrigir</button>${done.includes(item.id) ? '<span style="color:var(--green);font-size:10px">✓ concluído</span>' : ""}</div>
+          <div class="w-feedback" id="w-feedback-${item.id}"></div>
+        </div>`).join("")}</div>
+      <aside class="mistake-panel"><p class="eyebrow">SEUS PONTOS FRACOS</p><div id="mistakeList"></div></aside>
+    </div>`;
+  openModal("practiceModal");
+  renderMistakes();
+}
+
+function checkWriting(id) {
+  const item = LUME_WRITING.find((entry) => entry.id === id);
+  const input = document.getElementById("w-input-" + id);
+  const feedback = document.getElementById("w-feedback-" + id);
+  const answer = normalizeAnswer(input.value);
+  if (!answer) { showToast("Escreva uma frase antes de corrigir."); return; }
+  const correct = item.esperado.some((expected) => normalizeAnswer(expected) === answer);
+  feedback.className = "w-feedback show " + (correct ? "ok" : "bad");
+  if (correct) {
+    feedback.innerHTML = `<strong>Muito bem!</strong> Forma correta: <em>${item.esperado[0]}</em>`;
+    if (!(state.writingDone || []).includes(id)) {
+      state.writingDone = [...(state.writingDone || []), id];
+      state.xp += 15;
+      save();
+    }
+    return;
+  }
+  state.mistakes = state.mistakes || {};
+  const found = item.erros.filter((error) => new RegExp(error.padrao, "i").test(answer));
+  found.forEach((error) => { state.mistakes[error.tipo] = (state.mistakes[error.tipo] || 0) + 1; });
+  save();
+  feedback.innerHTML = `<strong>Ainda não.</strong> Uma forma correta: <em>${item.esperado[0]}</em>
+    ${found.length ? `<ul>${found.map((error) => `<li><b>${error.tipo}:</b> ${error.dica}</li>`).join("")}</ul>` : "<ul><li>Compare palavra por palavra com a resposta esperada e observe a ordem da frase.</li></ul>"}`;
+  renderMistakes();
+}
+
+function renderMistakes() {
+  const container = $("#mistakeList");
+  if (!container) return;
+  const entries = Object.entries(state.mistakes || {}).sort((a, b) => b[1] - a[1]);
+  if (!entries.length) { container.innerHTML = '<p class="empty-note">Responda os exercícios para mapear seus erros.</p>'; return; }
+  const max = entries[0][1];
+  container.innerHTML = entries.map(([type, count]) => `
+    <div class="mistake-item"><header><span>${type}</span><b>${count}x</b></header>
+    <i><em style="width:${Math.round((count / max) * 100)}%"></em></i></div>`).join("") +
+    '<p class="empty-note" style="margin-top:14px">Foque primeiro no item do topo: é o erro que mais aparece.</p>';
+}
+
+function closePractice() {
+  if (typeof speed !== "undefined" && speed) clearInterval(speed.timer);
+  closeModal("practiceModal");
+}
+
+/* ---------- Certificados ---------- */
+function levelProgress(level) {
+  const lessons = LUME_LESSONS.filter((lesson) => lesson.level === level);
+  const done = lessons.filter((lesson) => (state.completed || []).includes(lesson.id)).length;
+  return { total: lessons.length, done, complete: lessons.length > 0 && done === lessons.length };
+}
+
+function openCertificate(level) {
+  const progress = levelProgress(level);
+  if (!progress.complete) { showToast("Conclua todas as aulas do nível para gerar o certificado."); return; }
+  const info = levelInfo(level);
+  const name = state.userName || "Estudante";
+  const date = new Date().toLocaleDateString("pt-BR");
+  $("#certificateBody").innerHTML = `
+    <div class="certificate">
+      <div class="cert-brand">LUME · INGLÊS COM MÉTODO</div>
+      <h2>Certificado de conclusão</h2>
+      <div class="cert-level">NÍVEL ${level} · ${info.nome.toUpperCase()}</div>
+      <p>Certificamos que</p>
+      <div class="cert-name">${name}</div>
+      <p>concluiu as ${progress.total} aulas do nível ${level} da trilha de inglês do Lume.</p>
+      <div class="cert-foot"><span>${date}</span><span>CERTIFICADO DE ESTUDO · NÃO É CERTIFICAÇÃO OFICIAL CEFR</span></div>
+    </div>`;
+  openModal("certificateModal");
+}
+
+function printCertificate() { window.print(); }
+
+/* ---------- IA real quando disponível, regras como reserva ---------- */
+async function askLumi(text) {
+  try {
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    });
+    if (!response.ok) throw new Error("IA indisponível");
+    const data = await response.json();
+    if (data.reply) return data.reply;
+    throw new Error("Sem resposta");
+  } catch (error) {
+    return lumiRespond(text);
+  }
 }
 
 /* ---------- Inicialização ---------- */
@@ -2085,6 +2558,11 @@ renderExamFilters();
 renderQuestions();
 initChat();
 updateAccountUI();
+applyTheme();
+
+if (!window.LUME_STATIC && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
 
 </script>
 </body>
